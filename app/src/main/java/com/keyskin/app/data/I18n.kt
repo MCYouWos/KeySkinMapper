@@ -258,14 +258,10 @@ object I18n {
         add("你还没有安装 Shizuku，将无法使用任何映射功能。", "You haven't installed Shizuku; mapping features will be unavailable.", "你還沒有安裝 Shizuku，將無法使用任何映射功能。", "Shizuku がインストールされていないため、マッピング機能は使用できません。")
         add("帮助", "Help", "說明", "ヘルプ")
         // ---------- 发布页 / Shizuku 页的帮助正文（按页面区分三套） ----------
-        add("Q:发布页打不开？打不开网页？\nA:简体中文下使用蓝奏云，其他语言下使用Google Drive，请确保使用了正确的语言。\nQ:无法下载？点击下载后网页加载失败？\nA:尝试下拉刷新网页，或者重启APP。\nQ:为什么下载的不是.apk安装包？\nA:由于蓝奏云免费版限制分享.apk文件，开发者将.apk拓展名直接改为了.zip。APP下载.zip文件后自动改名为.apk并弹出安装。",
-            "Q: The release page won't open — the web page fails to load?\nA: Simplified Chinese uses LanzouCloud, other languages use Google Drive — make sure the app language is correct.\nQ: Can't download — the page fails to load after tapping?\nA: Pull down to refresh the page, or restart the app.\nQ: Why isn't the download an .apk?\nA: LanzouCloud's free plan blocks sharing .apk files, so the developer changed the extension to .zip. The app renames it back to .apk after downloading and asks you to install.",
-            "Q:發佈頁打不開？打不開網頁？\nA:簡體中文下使用藍奏雲，其他語言下使用 Google Drive，請確保使用了正確的語言。\nQ:無法下載？點擊下載後網頁載入失敗？\nA:嘗試下拉重新整理網頁，或者重新啟動 APP。\nQ:為什麼下載的不是 .apk 安裝包？\nA:由於藍奏雲免費版限制分享 .apk 檔案，開發者將 .apk 副檔名直接改為了 .zip。APP 下載 .zip 檔案後自動改名為 .apk 並彈出安裝。",
-            "Q:リリースページが開かない？ページが開かない？\nA:簡体字中国語では LanzouCloud、その他の言語では Google Drive を使用します。言語設定が正しいか確認してください。\nQ:ダウンロードできない？タップ後にページが読み込めない？\nA:ページを下に引っぱって更新するか、APP を再起動してください。\nQ:ダウンロードしたのが .apk ではない？\nA:LanzouCloud の無料版では .apk ファイルの共有が禁止されているため、開発者が拡張子を .zip に変更しています。APP は .zip をダウンロード後に自動で .apk に戻し、インストールを促します。")
-        add("Q:发布页打不开？打不开网页？\nA:简体中文下使用蓝奏云，其他语言下使用Google Drive，请确保使用了正确的语言。\nQ:无法下载？点击下载后网页加载失败？\nA:尝试下拉刷新网页，或者重启APP。",
-            "Q: The release page won't open — the web page fails to load?\nA: Simplified Chinese uses LanzouCloud, other languages use Google Drive — make sure the app language is correct.\nQ: Can't download — the page fails to load after tapping?\nA: Pull down to refresh the page, or restart the app.",
-            "Q:發佈頁打不開？打不開網頁？\nA:簡體中文下使用藍奏雲，其他語言下使用 Google Drive，請確保使用了正確的語言。\nQ:無法下載？點擊下載後網頁載入失敗？\nA:嘗試下拉重新整理網頁，或者重新啟動 APP。",
-            "Q:リリースページが開かない？ページが開かない？\nA:簡体字中国語では LanzouCloud、その他の言語では Google Drive を使用します。言語設定が正しいか確認してください。\nQ:ダウンロードできない？タップ後にページが読み込めない？\nA:ページを下に引っぱって更新するか、APP を再起動してください。")
+        add("Q:发布页打不开？打不开网页？\nA:发布页在 GitHub 上，中国境内访问可能不稳定，请尝试下拉刷新网页、重启 APP，或者更换网络环境后重试。\nQ:无法下载？点击下载后网页加载失败？\nA:尝试下拉刷新网页，或者重启APP。",
+            "Q: The release page won't open — the web page fails to load?\nA: The release page is on GitHub; access from mainland China may be unstable. Pull down to refresh, restart the app, or switch networks and try again.\nQ: Can't download — the page fails to load after tapping?\nA: Pull down to refresh the page, or restart the app.",
+            "Q:發佈頁打不開？打不開網頁？\nA:發佈頁在 GitHub 上，中國境內存取可能不穩定，請嘗試下拉重新整理網頁、重新啟動 APP，或者更換網路環境後重試。\nQ:無法下載？點擊下載後網頁載入失敗？\nA:嘗試下拉重新整理網頁，或者重新啟動 APP。",
+            "Q:リリースページが開かない？ページが開かない？\nA:リリースページは GitHub にあります。中国国内からのアクセスは不安定な場合があるため、ページの更新、APP の再起動、ネットワークの切り替えをお試しください。\nQ:ダウンロードできない？タップ後にページが読み込めない？\nA:ページを下に引っぱって更新するか、APP を再起動してください。")
         add("Q：打不开网页？\nA：中国境内访问 GitHub 可能不稳定，请尝试下拉刷新网页、重启 App，或者更换网络环境后重试。",
             "Q: The page won't open?\nA: GitHub can be unstable in mainland China. Pull down to refresh, restart the app, or switch networks and try again.",
             "Q：打不開網頁？\nA：中國境內存取 GitHub 可能不穩定，請嘗試下拉重新整理網頁、重新啟動 App，或者更換網路環境後再試。",

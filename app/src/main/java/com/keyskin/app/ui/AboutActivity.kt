@@ -73,6 +73,8 @@ class AboutActivity : Activity() {
 
         // 外部链接：作者卡片最下面那一排线框胶囊，以后新的链接往后面 add 就行
         addAuthorLink(R.drawable.bilibili_icon, "Bilibili") { openBilibili() }
+        // 源码与发行版都在 GitHub：跟在 Bilibili 后面，同一个胶囊样式
+        addAuthorLink(R.drawable.github_icon, "GitHub") { openGitHub() }
 
         renderChangelog()
 
@@ -164,6 +166,17 @@ class AboutActivity : Activity() {
             android.content.Intent(this, WebViewActivity::class.java)
                 .putExtra(WebViewActivity.EXTRA_URL, "https://b23.tv/1doDvQk")
                 .putExtra(WebViewActivity.EXTRA_TITLE, "Bilibili")
+                .putExtra(WebViewActivity.EXTRA_SHOW_CODE, false)
+                .putExtra(WebViewActivity.EXTRA_SHOW_HELP, false),
+        )
+    }
+
+    /** GitHub 仓库：同样走 App 内网页页，不弹外部浏览器；底栏只留「复制URL」 */
+    private fun openGitHub() {
+        startActivity(
+            android.content.Intent(this, WebViewActivity::class.java)
+                .putExtra(WebViewActivity.EXTRA_URL, "https://github.com/MCYouWos/KeySkinMapper")
+                .putExtra(WebViewActivity.EXTRA_TITLE, "GitHub")
                 .putExtra(WebViewActivity.EXTRA_SHOW_CODE, false)
                 .putExtra(WebViewActivity.EXTRA_SHOW_HELP, false),
         )
@@ -445,7 +458,13 @@ class AboutActivity : Activity() {
         const val SALT = "ks#2026!v2-digest"
         const val PRO_DIGEST = "2286d391a645a8ef645dae04a02072f2b6faf742f35803c413b418e87bf1fc41"
 
-        const val FALLBACK_LOG_STD = """2026-11-30  14:19   版本 4.4.240（versionCode 761）
+        const val FALLBACK_LOG_STD = """2026-11-30  15:17   版本 4.4.241（versionCode 762）
+════════════════════════════════
+· 加：关于页作者卡片里，Bilibili 旁边新增 GitHub 入口 —— 点开在 App 内网页页打开源码仓库，底栏只留「复制URL」，不跳外部浏览器。
+· 改：「检查更新」的发布页从蓝奏云 / Google Drive 全部换成 GitHub Releases —— 简中/繁中/英/日四种语言共用同一个地址，不再需要提取码，底栏那颗「复制提取码」自动收起。
+· 改：发布页的帮助正文重写，去掉「蓝奏云把 .apk 改成 .zip」那一条，换成「发布页在 GitHub，中国境内可能不稳定，可下拉刷新 / 重启 App / 换网络」。
+
+2026-11-30  14:19   版本 4.4.240（versionCode 761）
 ════════════════════════════════
 · 开源准备：高级版口令改为公开 —— README 和四语说明书都写明了「9264944243649633744543」，不再需要申请；关于页按钮文案统一叫「调试工具」，同一句口令再输一次就关闭高级版。
 · 改：说明书「高级篇 · 一」删掉「解锁后按钮变成『返回标准版』」这类旧说法，按现在的真实行为重写（同一个按钮、同一句话开与关，顺带可输「更新弹窗」）。
@@ -540,7 +559,13 @@ class AboutActivity : Activity() {
 · 更新日志按当前版本显示对应记录。
 """
 
-        const val FALLBACK_LOG = """2026-11-30  14:19   版本 4.4.240（versionCode 761）
+        const val FALLBACK_LOG = """2026-11-30  15:17   版本 4.4.241（versionCode 762）
+════════════════════════════════
+· 加：关于页作者卡片里，Bilibili 旁边新增 GitHub 入口 —— 点开在 App 内网页页打开源码仓库，底栏只留「复制URL」，不跳外部浏览器。
+· 改：「检查更新」的发布页从蓝奏云 / Google Drive 全部换成 GitHub Releases —— 简中/繁中/英/日四种语言共用同一个地址，不再需要提取码，底栏那颗「复制提取码」自动收起。
+· 改：发布页的帮助正文重写，去掉「蓝奏云把 .apk 改成 .zip」那一条，换成「发布页在 GitHub，中国境内可能不稳定，可下拉刷新 / 重启 App / 换网络」。
+
+2026-11-30  14:19   版本 4.4.240（versionCode 761）
 ════════════════════════════════
 · 开源准备：高级版口令改为公开 —— README 和四语说明书都写明了「9264944243649633744543」，不再需要申请；关于页按钮文案统一叫「调试工具」，同一句口令再输一次就关闭高级版。
 · 改：说明书「高级篇 · 一」删掉「解锁后按钮变成『返回标准版』」这类旧说法，按现在的真实行为重写（同一个按钮、同一句话开与关，顺带可输「更新弹窗」）。

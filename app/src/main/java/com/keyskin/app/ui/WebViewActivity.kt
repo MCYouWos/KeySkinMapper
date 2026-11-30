@@ -17,11 +17,11 @@ import android.widget.TextView
 import com.keyskin.app.R
 
 /**
- * App 内网页页：默认打开云键发布页，也可由 Intent 指定地址/标题，
- * 目前 Shizuku 帮助页的「下载 Shizuku」就复用这个页面打开 GitHub 发行版页。
+ * App 内网页页：默认打开云键的 GitHub Releases 发布页，也可由 Intent 指定地址/标题，
+ * 目前 Shizuku 帮助页的「下载 Shizuku」和关于页的 GitHub 入口都复用这个页面。
  *
  * 顶栏沿用二级页样式（返回箭头 + 标题），底栏「复制URL」+「复制提取码」两颗按钮
- * （不需要提取码的页面传 EXTRA_SHOW_CODE=false，右钮收掉）。
+ * （GitHub 这类不需要提取码的页面传 EXTRA_SHOW_CODE=true/false 控制，默认收掉右钮）。
  */
 class WebViewActivity : Activity() {
 
@@ -68,10 +68,9 @@ class WebViewActivity : Activity() {
             onHelp = if (showHelpEntry) ({ showHelp() }) else null,
         )
 
-        // 底栏两按钮：只有简体中文的发布页才有「复制提取码」（蓝奏云要提取码才打得开）；
-        // 其他语言走 Google Drive，不需要提取码，Shizuku 发行版页也不显示——
-        // 这两种情况都只留一颗「复制URL」铺满
-        val showCode = intent.getBooleanExtra(EXTRA_SHOW_CODE, pageUrl == RELEASE_PAGE_URL_ZH)
+        // 底栏两按钮：GitHub Releases 不需要提取码，默认只留一颗「复制URL」铺满整行；
+        // Shizuku 发行版页、关于页的 GitHub 入口同样传 false。只有显式要提取码的页面才亮右钮
+        val showCode = intent.getBooleanExtra(EXTRA_SHOW_CODE, false)
         val btnCopyUrl = findViewById<Button>(R.id.btnCopyUrl)
         val btnCopyCode = findViewById<Button>(R.id.btnCopyCode)
         if (!showCode) {
@@ -373,14 +372,10 @@ class WebViewActivity : Activity() {
     }
 
     /**
-     * 发布页地址按语言分：简体中文指向蓝奏云分享页（正式发布页，要提取码），
-     * 其他语言指向 Google Drive 那个公开文件夹。
+     * 发布页地址：GitHub Releases。中英文、繁中、日文统一走同一个地址，
+     * 不再按语言分流到蓝奏云 / Google Drive。
      */
-    private fun releasePageUrl(): String {
-        val zh = com.keyskin.app.data.LocaleManager.current(this) ==
-            com.keyskin.app.data.LocaleManager.ZH_CN
-        return if (zh) RELEASE_PAGE_URL_ZH else RELEASE_PAGE_URL_OTHER
-    }
+    private fun releasePageUrl(): String = RELEASE_PAGE_URL
 
     /** 复制一段文字并提示一句 */
     private fun copyToClipboard(text: String, toast: String) {        runCatching {
@@ -508,30 +503,28 @@ class WebViewActivity : Activity() {
         /** 是否显示顶栏右上角的「帮助」入口，默认显示（作者外部链接这类页面传 false） */
         const val EXTRA_SHOW_HELP = "extra_show_help"
 
-        /** 简体中文的发布页地址（蓝奏云分享页，打开时要提取码） */
-        private const val RELEASE_PAGE_URL_ZH = "https://wwbxj.lanzoul.com/b00ctkx8hg"
+        /** 发布页地址：GitHub Releases（简中/繁中/英/日所有语言共用这一个地址） */
+        private const val RELEASE_PAGE_URL = "https://github.com/MCYouWos/KeySkinMapper/releases"
 
-        /** 其他语言的发布页地址（Google Drive 公开文件夹，不需要提取码，拿到就能下） */
-        private const val RELEASE_PAGE_URL_OTHER =
-            "https://drive.google.com/drive/folders/1ADxrEHkZ_88MhFQd_6VoiWXcng9CSLbe"
+        /** 兼容旧的「按语言分流」判断：两个常量现在都指向同一个 GitHub Releases 页 */
+        private const val RELEASE_PAGE_URL_ZH = RELEASE_PAGE_URL
+        private const val RELEASE_PAGE_URL_OTHER = RELEASE_PAGE_URL
 
-        /** 蓝奏云分享页的提取码 */
-        private const val EXTRACT_CODE = "f2wj"
+        /** GitHub Releases 不需要提取码；常量留着，免得复制按钮那套逻辑空转 */
+        private const val EXTRACT_CODE = ""
 
         // ---------- 帮助正文（简体中文原文，实际显示走 I18n 按当前语言翻译） ----------
-        /** 简体中文发布页：多一条「为什么下载的不是 .apk」 */
+        /** 发布页（GitHub Releases）：蓝奏云 .apk 改 .zip 那条已经用不上了 */
         private const val HELP_RELEASE_ZH =
             "Q:发布页打不开？打不开网页？\n" +
-                "A:简体中文下使用蓝奏云，其他语言下使用Google Drive，请确保使用了正确的语言。\n" +
+                "A:发布页在 GitHub 上，中国境内访问可能不稳定，请尝试下拉刷新网页、重启 APP，或者更换网络环境后重试。\n" +
                 "Q:无法下载？点击下载后网页加载失败？\n" +
-                "A:尝试下拉刷新网页，或者重启APP。\n" +
-                "Q:为什么下载的不是.apk安装包？\n" +
-                "A:由于蓝奏云免费版限制分享.apk文件，开发者将.apk拓展名直接改为了.zip。APP下载.zip文件后自动改名为.apk并弹出安装。"
+                "A:尝试下拉刷新网页，或者重启APP。"
 
-        /** 其他语言的发布页（Google Drive，不涉及 .zip 改名，少一条） */
+        /** 其他语言的发布页同样走 GitHub Releases，正文与简体一致 */
         private const val HELP_RELEASE =
             "Q:发布页打不开？打不开网页？\n" +
-                "A:简体中文下使用蓝奏云，其他语言下使用Google Drive，请确保使用了正确的语言。\n" +
+                "A:发布页在 GitHub 上，中国境内访问可能不稳定，请尝试下拉刷新网页、重启 APP，或者更换网络环境后重试。\n" +
                 "Q:无法下载？点击下载后网页加载失败？\n" +
                 "A:尝试下拉刷新网页，或者重启APP。"
 

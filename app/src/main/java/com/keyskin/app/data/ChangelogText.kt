@@ -10,6 +10,32 @@ package com.keyskin.app.data
 object ChangelogText {
 
     private val blocks: Map<String, Map<String, String>> = mapOf(
+        "4.4.241" to mapOf(
+            "zh" to """
+                · 加：关于页作者卡片里，Bilibili 旁边新增 GitHub 入口 —— 点开在 App 内网页页打开源码仓库，底栏只留「复制URL」，不跳外部浏览器。
+                · 改：「检查更新」的发布页从蓝奏云 / Google Drive 全部换成 GitHub Releases —— 简中/繁中/英/日四种语言共用同一个地址，不再需要提取码，底栏那颗「复制提取码」自动收起。
+                · 改：发布页的帮助正文重写，去掉「蓝奏云把 .apk 改成 .zip」那一条，换成「发布页在 GitHub，中国境内可能不稳定，可下拉刷新 / 重启 App / 换网络」。
+            """.trimIndent(),
+
+            "en" to """
+                · Added: a GitHub entry right next to Bilibili on the author card — it opens the source repository in the in-app web page, with only "Copy URL" on the bottom bar, no external browser.
+                · Changed: "Check for updates" now points to GitHub Releases instead of LanzouCloud / Google Drive — one single URL for all four languages, no access code needed, so the "Copy access code" button is hidden automatically.
+                · Changed: the release page help text is rewritten — the note about LanzouCloud renaming .apk to .zip is gone, replaced by a heads-up that GitHub may be unstable in mainland China (pull to refresh / restart the app / switch networks).
+            """.trimIndent(),
+
+            "zh-rTW" to """
+                · 加：關於頁作者卡片裡，Bilibili 旁邊新增 GitHub 入口 —— 點開在 App 內網頁頁開啟原始碼倉庫，底欄只留「複製URL」，不跳外部瀏覽器。
+                · 改：「檢查更新」的發佈頁從藍奏雲 / Google Drive 全部換成 GitHub Releases —— 簡中/繁中/英/日四種語言共用同一個網址，不再需要提取碼，底欄那顆「複製提取碼」自動收起。
+                · 改：發佈頁的說明正文重寫，去掉「藍奏雲把 .apk 改成 .zip」那一條，換成「發佈頁在 GitHub，中國境內可能不穩定，可下拉重新整理 / 重啟 App / 換網路」。
+            """.trimIndent(),
+
+            "ja" to """
+                · 追加：作者カードの Bilibili の隣に GitHub への入り口を追加 —— タップするとアプリ内のページでソースリポジトリを開き、下部バーは「URL をコピー」だけ、外部ブラウザには飛びません。
+                · 変更：「アップデート確認」の配布ページを LanzouCloud / Google Drive から GitHub Releases に変更 —— 4 言語すべて同じ URL を使い、抽出コードは不要なので「抽出コードをコピー」ボタンは自動的に消えます。
+                · 変更：配布ページのヘルプ本文を書き直し —— 「LanzouCloud が .apk を .zip に変更」の項目を削除し、「配布ページは GitHub 上にあり、中国国内では不安定な場合がある（ページ更新／APP 再起動／ネットワーク変更）」に置き換えました。
+            """.trimIndent(),
+        ),
+
         "4.4.240" to mapOf(
             "zh" to """
                 · 开源准备：高级版口令改为公开 —— README 和四语说明书都写明了「9264944243649633744543」，不再需要申请；关于页按钮文案统一叫「调试工具」，同一句口令再输一次就关闭高级版。
