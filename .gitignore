@@ -36,3 +36,5 @@ gradle.properties.bak
 # ── 系统垃圾 ──
 .DS_Store
 Thumbs.db
+# 构建日志（assembleRelease / clean 等重定向出来的）
+build*.log
