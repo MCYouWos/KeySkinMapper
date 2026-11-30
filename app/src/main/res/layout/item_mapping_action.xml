@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical"
+    android:layout_width="fill_parent" android:layout_height="wrap_content"
+    android:paddingBottom="8.0dip"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 行本身不带外边距：8dp 间隔放在外层 padding 里，
+         拖动时这一块跟着条目一起平移，不会和相邻条目的卡片叠在一起 -->
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal"
+        android:background="@drawable/bg_card_item"
+        android:paddingTop="10.0dip" android:paddingBottom="10.0dip"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:minHeight="64.0dip"
+        android:paddingStart="10.0dip" android:paddingEnd="10.0dip">
+
+        <!-- 拖动把手放在最左边，序号挪到把手右边 -->
+        <ImageView android:id="@id/tvDragHandle" android:src="@drawable/ic_drag_handle"
+            android:scaleType="center" android:contentDescription="@string/str_0144"
+            android:layout_width="26.0dip" android:layout_height="fill_parent"
+        android:tint="@color/ink_hint" />
+
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:gravity="center"
+            android:textColor="@color/primary" android:id="@id/tvOrder"
+            android:layout_width="20.0dip" android:layout_height="wrap_content"
+            android:layout_marginEnd="2.0dip" android:text="1" />
+
+        <LinearLayout android:orientation="vertical"
+            android:layout_width="0.0dip" android:layout_height="wrap_content"
+            android:layout_weight="1.0" android:paddingStart="4.0dip" android:paddingEnd="4.0dip">
+
+            <TextView android:textSize="13.5sp" android:textStyle="bold"
+                android:textColor="@color/text_primary" android:singleLine="true"
+                android:ellipsize="end" android:id="@id/tvActionTitle"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:text="@string/str_0145" />
+
+            <TextView android:textSize="11.0sp" android:textColor="@color/text_secondary"
+                android:singleLine="true" android:ellipsize="end"
+                android:id="@id/tvActionSummary" android:layout_width="fill_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="2.0dip" />
+        </LinearLayout>
+
+        <ImageButton android:id="@id/btnUp" android:src="@drawable/ic_chevron_up"
+            android:background="@null" android:scaleType="center"
+            android:contentDescription="@string/str_0146"
+            android:layout_width="34.0dip" android:layout_height="@dimen/pill_action_btn_height" />
+
+        <ImageButton android:id="@id/btnDown" android:src="@drawable/ic_chevron_down"
+            android:background="@null" android:scaleType="center"
+            android:contentDescription="@string/str_0147"
+            android:layout_width="34.0dip" android:layout_height="@dimen/pill_action_btn_height" />
+
+        <ImageButton android:id="@id/btnRemove" android:src="@drawable/ic_close_small"
+            android:background="@null" android:scaleType="center"
+            android:contentDescription="@string/str_0056"
+            android:layout_width="34.0dip" android:layout_height="@dimen/pill_action_btn_height" />
+    </LinearLayout>
+</LinearLayout>

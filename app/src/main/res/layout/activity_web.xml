@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App 内网页页（云键发布页 / Shizuku 发行版共用）：
+     二级页标题（箭头与标题由 installBackBar 装）+ 分割线 + WebView（深色下压一层遮罩）+ 底栏单按钮 -->
+<LinearLayout android:orientation="vertical" android:background="@color/window_bg"
+    android:layout_width="fill_parent" android:layout_height="fill_parent"
+    android:paddingBottom="@dimen/home_action_bar_margin"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView android:id="@+id/tvPageTitle" android:textSize="30.0sp" android:textStyle="bold"
+        android:textColor="@color/text_primary" android:letterSpacing="0.02"
+        android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:text="@string/str_0159" />
+
+    <!-- 标题下分割线：压到标题正下方（顶栏本身已带 4dp 下留白），不另外撑高 -->
+    <View android:background="@color/hairline"
+        android:layout_width="fill_parent" android:layout_height="1.0dip"
+        android:layout_marginTop="2.0dip" />
+
+    <!-- 网页外面套一层 FrameLayout：深色遮罩压在上面，顶部再放一条加载进度，
+         网页滚到顶时还能下拉刷新（SwipeRefreshLayout 包住 WebView，遮罩仍在外层） -->
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="0.0dip"
+        android:layout_weight="1.0">
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/webRefresh"
+            android:layout_width="fill_parent" android:layout_height="fill_parent">
+
+            <WebView android:id="@+id/webRelease"
+                android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <!-- 深色模式下给整块网页轻压一层 12% 纯黑。真正把网页转成深色的是代码里的
+             算法暗化（页面白底转深底、文字提亮），这层遮罩只是再压一下大块白色的亮度，
+             压得太重会把文字也一起压暗、反而更难看清，所以只留 12%。
+             浅色模式下代码里把它置为 GONE，网页保持原样。
+             顺序放在 WebView 之后、提示与进度之前，免得把这两样也一起压暗。 -->
+        <View android:id="@+id/webScrim" android:background="#1F000000"
+            android:clickable="false" android:focusable="false"
+            android:visibility="gone"
+            android:layout_width="fill_parent" android:layout_height="fill_parent" />
+
+        <!-- 加载中的提示：网页还没铺满时给一句话，加载完就收起 -->
+        <TextView android:id="@+id/webHint"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="28.0dip"
+            android:textSize="14.5sp" android:textColor="@color/text_hint"
+            android:text="@string/str_0163" />
+
+        <!-- 加载进度：网页区顶部一条 3dp 的蓝条，跟着加载进度走，满了自动收掉 -->
+        <ProgressBar android:id="@+id/webProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="fill_parent" android:layout_height="3.0dip"
+            android:layout_gravity="top"
+            android:max="100" android:progress="0"
+            android:progressTint="@color/primary"
+            android:progressBackgroundTint="@android:color/transparent" />
+    </FrameLayout>
+
+    <!-- 底栏上方的分割线 -->
+    <View android:background="@color/hairline"
+        android:layout_width="fill_parent" android:layout_height="1.0dip" />
+
+    <!-- 底栏两按钮：左「复制URL」线框、右「复制提取码」填色，等宽
+         （蓝奏云这类网盘要提取码才能打开，所以提取码按钮回来了；
+         打开 Shizuku 发行版那种不显示提取码的页面时，代码里把右钮收掉、左钮铺满）
+         高度只靠 layout_height 定，底下再留 4dp。
+         baselineAligned 关掉：横向布局默认按文字基线对齐，外语下右边文案长、字号被缩过，
+         基线一错右边那颗就会比左边低一截、底部还会被裁。 -->
+    <LinearLayout android:orientation="horizontal"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:baselineAligned="false" android:clipChildren="false" android:clipToPadding="false"
+        android:layout_marginTop="10.0dip" android:layout_marginBottom="4.0dip"
+        android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip">
+
+        <!-- 单行不折行；放不下由 FitText 按实际宽度把字号往下缩（不切成省略号） -->
+        <Button android:id="@+id/btnCopyUrl" style="@style/Widget.KeySkin.Button.PrimaryOutline"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0"
+            android:textSize="15.5sp" android:maxLines="1"
+            android:insetLeft="0.0dip" android:insetRight="0.0dip"
+            android:layout_marginEnd="12.0dip" android:text="@string/str_0161" />
+
+        <Button android:id="@+id/btnCopyCode" style="@style/Widget.KeySkin.Button.Primary"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0"
+            android:textSize="15.5sp" android:maxLines="1"
+            android:insetLeft="0.0dip" android:insetRight="0.0dip"
+            android:text="@string/str_0160" />
+    </LinearLayout>
+</LinearLayout>

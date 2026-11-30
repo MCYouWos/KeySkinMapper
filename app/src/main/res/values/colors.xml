@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="androidx_core_ripple_material_light">#1f152a3d</color>
+    <color name="androidx_core_secondary_text_default_material_light">#8a152a3d</color>
+    <color name="call_notification_answer_color">#ff1d873b</color>
+    <color name="call_notification_decline_color">#ffd93025</color>
+    <color name="notification_action_color_filter">@color/androidx_core_secondary_text_default_material_light</color>
+    <color name="notification_icon_bg_color">#ff9e9e9e</color>
+
+    <!-- 云与天：云白底 + 天空蓝墨 -->
+    <color name="paper">#fff3f7fc</color>
+    <color name="paper_alt">#ffe8f1fa</color>
+    <!-- 下拉菜单底色：纯白 -->
+    <color name="popup_bg">#ffffffff</color>
+    <color name="ink">#ff12314f</color>
+    <color name="ink_secondary">#ff3f5c78</color>
+    <color name="ink_hint">#ff7d95ad</color>
+    <color name="ink_soft">#ff6b849b</color>
+    <color name="hairline">#2912314f</color>
+    <color name="hairline_strong">#ff12314f</color>
+    <color name="seal_border">#ff7f2a21</color>
+    <color name="seal">#ffb03a2e</color>
+
+    <color name="primary">#ff2f74ac</color>
+    <!-- 实心主色按钮的描边：比填充色深一档 -->
+    <color name="primary_border">#ff20568a</color>
+    <color name="primary_dark">#ff1f5b8a</color>
+    <color name="primary_soft">#ffdbe9f7</color>
+    <color name="on_primary">#fffdfeff</color>
+    <color name="primary_container">#ffe3effa</color>
+    <color name="on_primary_container">#ff12314f</color>
+    <color name="secondary_container">#ffd6e6f5</color>
+    <color name="on_secondary_container">#ff12314f</color>
+
+    <!-- 危险红：弹窗红按钮、长按菜单删除行、危险图标共用这一支；夜间另有更浅的一版 -->
+    <color name="danger">#ffc62828</color>
+    <!-- 警告黄：忽略 / Ignore 这类「不拦你」的按钮 -->
+    <color name="warn">#ffe8b24a</color>
+    <!-- 正常的绿：权限已授、通道已通，跟「已 root」「已连接」同一支 -->
+    <color name="success">#ff2e7d32</color>
+    <!-- Toast 气泡：浅色模式是云白底 + 墨色字 -->
+    <color name="toast_bg">#ffffffff</color>
+    <color name="toast_text">#ff12314f</color>
+    <color name="toast_stroke">#ffc2d5e6</color>
+    <!-- 胶囊按钮的水波纹：填充透明时用主色，实心按钮上盖白 -->
+    <color name="ripple_primary">#332f74ac</color>
+    <color name="ripple_ink">#3312314f</color>
+    <color name="error_container">#fff7e6e3</color>
+
+    <color name="surface">#fff3f7fc</color>
+    <color name="window_bg">#fff3f7fc</color>
+    <color name="surface_container_lowest">#fffbfdff</color>
+    <color name="surface_container_low">#fff3f7fc</color>
+    <color name="surface_container">#ffe9f2fa</color>
+    <color name="surface_container_high">#ffdde9f4</color>
+    <color name="surface_container_highest">#ffd2e0ee</color>
+    <color name="card_bg">#00f3f7fc</color>
+    <color name="card_stroke">#2912314f</color>
+
+    <color name="text_primary">#ff12314f</color>
+    <color name="text_secondary">#ff3f5c78</color>
+    <color name="text_hint">#ff7d95ad</color>
+    <color name="icon_tint">#ff12314f</color>
+    <color name="outline">#ff12314f</color>
+    <!-- 描边输入框的常态边框：比底色深、比墨色淡 -->
+    <color name="field_border">#ff9db2c6</color>
+    <color name="outline_variant">#ffc2d5e6</color>
+    <color name="divider">#2912314f</color>
+    <color name="chip_bg">#ffdbe9f7</color>
+
+    <color name="hero_start">#ffe3effa</color>
+    <color name="hero_end">#ffe3effa</color>
+    <color name="hero_pill">#00f3f7fc</color>
+    <color name="hero_pill_stroke">#2912314f</color>
+    <color name="hero_text">#ff12314f</color>
+    <color name="hero_text_dim">#ff3f5c78</color>
+
+    <color name="ripple">#1f12314f</color>
+    <color name="ripple_light">#1f12314f</color>
+    <color name="input_bg">#00f3f7fc</color>
+    <color name="checkbox_stroke">#ff12314f</color>
+    <color name="btn_secondary_text">#ff12314f</color>
+    <color name="thumb_bg">#00f3f7fc</color>
+    <color name="scrim">#66000000</color>
+    <color name="status_bar">#fff3f7fc</color>
+    <!-- 红块上的文字：浅色模式白字 -->
+    <color name="on_seal">#ffffffff</color>
+    <!-- M3 开关：关态轨道近中性灰，滑块近白 -->
+    <color name="switch_track_off">#FFDCE7F2</color>
+    <color name="switch_thumb">#FFFFFFFF</color>
+    <color name="switch_thumb_off">#FF747785</color>
+    <!-- 关态滑块里叉的颜色：浅色模式白叉，深色模式黑叉 -->
+    <color name="switch_icon_off">#FFFFFFFF</color>
+    <!-- 开态滑块里对勾的颜色：浅色模式主色，深色模式纯黑（深色底上白勾对比过强） -->
+    <color name="switch_icon_on">#FF2F74AC</color>
+    <!-- 底部导航选中态的淡色胶囊 -->
+    <color name="tab_pill">#FFDCE6F5</color>
+    <!-- M3 滑条未选段轨道 -->
+    <color name="slider_track">#FFD8E2EE</color>
+    <color name="press_round">#1a12314f</color>
+    <color name="accent_sky">#FF2F74AC</color>
+    <color name="accent_teal">#FF0F7E86</color>
+    <color name="accent_violet">#FF6B4FAE</color>
+    <color name="accent_forest">#FF2E7D32</color>
+    <color name="accent_amber">#FFB96A18</color>
+    <color name="accent_rose">#FFB94A6E</color>
+    <color name="accent_graphite">#FF3E4A56</color>
+    <color name="accent_coral">#FFC2553E</color>
+</resources>

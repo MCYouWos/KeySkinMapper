@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「不使用这一组」：跟 ic_group_on 同一颗四宫格，加一道斜线 -->
+<vector android:tint="@color/ink" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="20dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="@color/ink" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M5.2,3.0 h2.6 a2.2,2.2 0 0 1 2.2,2.2 v2.6 a2.2,2.2 0 0 1 -2.2,2.2 h-2.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-2.6 a2.2,2.2 0 0 1 2.2,-2.2 Z M16.2,3.0 h2.6 a2.2,2.2 0 0 1 2.2,2.2 v2.6 a2.2,2.2 0 0 1 -2.2,2.2 h-2.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-2.6 a2.2,2.2 0 0 1 2.2,-2.2 Z M5.2,14.0 h2.6 a2.2,2.2 0 0 1 2.2,2.2 v2.6 a2.2,2.2 0 0 1 -2.2,2.2 h-2.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-2.6 a2.2,2.2 0 0 1 2.2,-2.2 Z M16.2,14.0 h2.6 a2.2,2.2 0 0 1 2.2,2.2 v2.6 a2.2,2.2 0 0 1 -2.2,2.2 h-2.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-2.6 a2.2,2.2 0 0 1 2.2,-2.2 Z" />
+    <path android:strokeColor="@color/ink" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M4.7,4.7 L19.3,19.3" />
+</vector>

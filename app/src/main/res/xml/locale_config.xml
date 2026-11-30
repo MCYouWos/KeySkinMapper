@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  系统「设置 > 应用 > 云键 > 语言」（Android 13+）里列出的语言，由这份文件决定。
+  默认语言（res/values/strings.xml，不带 qualifier）是简体中文，必须列在下面，
+  作为最终回退区域。
+  values-zh-rTW 对应繁体中文，按 BCP 47 写 zh-Hant；values-en → en；values-ja → ja。
+-->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="zh-Hans" />
+    <locale android:name="zh-TW" />
+    <locale android:name="en" />
+    <locale android:name="ja" />
+</locale-config>

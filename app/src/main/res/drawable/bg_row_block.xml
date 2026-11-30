@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 入口行的按下水波纹：有界、铺满行自己的范围，圆角交给所在卡片裁（clipToOutline） -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/press_round">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="#ffffffff" />
+        </shape>
+    </item>
+</ripple>

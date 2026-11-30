@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 下拉菜单展开：跟系统 Spinner 下拉一样，从锚点那一行往下淡入 + 轻微放大 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/decelerate_interpolator">
+    <alpha android:fromAlpha="0.0" android:toAlpha="1.0" android:duration="150" />
+    <scale android:fromXScale="0.96" android:toXScale="1.0"
+        android:fromYScale="0.96" android:toYScale="1.0"
+        android:pivotX="50%" android:pivotY="0%"
+        android:duration="180" />
+</set>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.keyskin.app.ui.DragScrollView android:background="@color/window_bg" android:layout_width="fill_parent"
+    android:layout_height="fill_parent" android:fillViewport="true"
+    android:clipToPadding="false"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+        android:paddingTop="6.0dip" android:paddingBottom="32.0dip">
+
+        <TextView android:id="@+id/tvPageTitle" android:textSize="30.0sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:letterSpacing="0.02"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:text="@string/str_0097" />
+
+        <TextView android:textSize="12.0sp" android:textColor="@color/text_hint"
+            android:id="@id/tvManualSubtitle" android:layout_width="fill_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="4.0dip"
+            android:text="@string/str_0098" />
+
+        <LinearLayout android:orientation="vertical" android:id="@id/manualContainer"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12.0dip" />
+
+        <Button android:id="@id/btnCopyManual" style="@style/Widget.KeySkin.Button.Primary"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20.0dip" android:text="@string/str_0099" />
+    </LinearLayout>
+</com.keyskin.app.ui.DragScrollView>

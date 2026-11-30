@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRoot"
+    android:orientation="vertical" android:background="@color/paper"
+    android:layout_width="fill_parent" android:layout_height="fill_parent">
+
+    <!-- 左右翻页：第 1 页主页，第 2 页设置（也可以左右滑动切换） -->
+    <com.keyskin.app.ui.SwipePager android:id="@id/pager"
+        android:layout_width="fill_parent" android:layout_height="0.0dip"
+        android:layout_weight="1.0">
+
+        <!-- ========== 第 1 页：主页 ========== -->
+        <LinearLayout android:orientation="vertical" android:background="@color/paper"
+            android:layout_width="fill_parent" android:layout_height="fill_parent">
+
+            <!-- 顶栏由代码按窗口宽窄二选一："窄"用 home_header（竖着摆，标题下面才是主操作行），
+                 "宽"用 home_header_wide（启动服务/关闭退出并到标题右侧一行）。
+                 不能靠 layout-land 限定符：系统小窗里 orientation 仍是 landscape，
+                 那份横屏顶栏就会被选中，小窗里看着就是横屏样式。 -->
+            <LinearLayout android:id="@id/homeHeaderHost" android:orientation="vertical"
+                android:layout_width="fill_parent" android:layout_height="wrap_content" />
+
+            <View android:id="@id/homeHairline" android:background="@color/hairline"
+                android:layout_width="fill_parent" android:layout_height="1.0dip"
+                android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip"
+                android:layout_marginTop="16.0dip" />
+
+            <HorizontalScrollView android:id="@id/llGroupBar"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:scrollbars="none" android:clipToPadding="false"
+                android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+                android:paddingTop="6.0dip" android:paddingBottom="6.0dip">
+
+                <LinearLayout android:id="@id/llGroupChips" android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </HorizontalScrollView>
+
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal"
+                android:id="@id/llKeyHeader" android:visibility="gone"
+                android:paddingTop="4.0dip" android:paddingBottom="2.0dip"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip"
+                android:paddingStart="4.0dip" android:paddingEnd="4.0dip">
+
+                <TextView android:textSize="@dimen/key_header_text" android:textColor="@color/ink_hint"
+                    android:letterSpacing="0.12" android:gravity="center" android:maxLines="1"
+                    android:layout_width="30.0dip" android:layout_height="wrap_content" android:text="@string/str_0063" />
+
+                <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+
+                <TextView android:textSize="@dimen/key_header_text" android:textColor="@color/ink_hint"
+                    android:letterSpacing="0.12" android:gravity="center" android:maxLines="1"
+                    android:layout_width="30.0dip" android:layout_height="wrap_content" android:text="@string/str_0046" />
+
+                <TextView android:textSize="@dimen/key_header_text" android:textColor="@color/ink_hint"
+                    android:letterSpacing="0.12" android:gravity="center" android:maxLines="1"
+                    android:layout_width="30.0dip" android:layout_height="wrap_content" android:layout_marginStart="6.0dip" android:text="@string/str_0064" />
+
+            </LinearLayout>
+
+            <com.keyskin.app.ui.DragScrollView android:id="@id/scrollHome"
+                android:layout_width="fill_parent" android:layout_height="0.0dip"
+                android:fillViewport="true" android:layout_weight="1.0"
+                android:clipToPadding="false">
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+                    android:paddingTop="8.0dip" android:paddingBottom="8.0dip">
+
+                    <TextView android:textSize="14.0sp" android:lineSpacingExtra="6.0dip"
+                        android:textColor="@color/ink_hint" android:gravity="center"
+                        android:id="@id/tvEmpty" android:layout_width="fill_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="48.0dip"
+                        android:layout_marginBottom="24.0dip" android:visibility="gone"
+                        android:text="@string/str_0065" />
+
+                    <LinearLayout android:id="@id/btnEmptyImport"
+                        android:orientation="horizontal" android:gravity="center"
+                        android:background="@drawable/bg_btn_soft"
+                        android:layout_width="fill_parent" android:layout_height="@dimen/pill_action_btn_height"
+                        android:layout_marginTop="16.0dip" android:layout_marginBottom="8.0dip"
+                        android:visibility="gone"
+                        android:clickable="true" android:focusable="true">
+
+                        <ImageView android:src="@drawable/ic_import_outline"
+                            android:layout_width="16.0dip" android:layout_height="16.0dip"
+                            android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                        <TextView android:textSize="14.0sp" android:textStyle="bold"
+                        android:letterSpacing="0.04" android:textColor="@color/ink"
+                        android:gravity="center" android:maxLines="2"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="6.0dip" android:text="@string/str_0066" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@id/listContainer"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        android:clipToPadding="false" />
+
+                    <LinearLayout android:id="@id/llListBackupActions"
+                        android:orientation="horizontal" android:layout_width="fill_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="12.0dip"
+                        android:layout_marginBottom="4.0dip">
+
+                        <LinearLayout android:id="@id/btnListExportConfig"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_soft_dim"
+                            android:paddingStart="10.0dip" android:paddingEnd="10.0dip"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+                            android:layout_weight="1.0" android:clickable="true" android:focusable="true">
+
+                            <ImageView android:src="@drawable/ic_export_outline"
+                                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                                android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                            <TextView android:textSize="14.0sp" android:textStyle="bold"
+                            android:letterSpacing="0.04" android:textColor="@color/ink"
+                            android:gravity="center" android:maxLines="2"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginStart="6.0dip" android:text="@string/str_0091" />
+                        </LinearLayout>
+
+                        <LinearLayout android:id="@id/btnListImportConfig"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_soft_dim"
+                            android:paddingStart="10.0dip" android:paddingEnd="10.0dip"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+                            android:layout_weight="1.0" android:layout_marginStart="8.0dip"
+                            android:clickable="true" android:focusable="true">
+
+                            <ImageView android:src="@drawable/ic_import_outline"
+                                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                                android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                            <TextView android:textSize="14.0sp" android:textStyle="bold"
+                            android:letterSpacing="0.04" android:textColor="@color/ink"
+                            android:gravity="center" android:maxLines="2"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginStart="6.0dip" android:text="@string/str_0066" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.keyskin.app.ui.DragScrollView>
+
+            <View android:background="@color/hairline"
+                android:layout_width="fill_parent" android:layout_height="1.0dip" />
+
+            <LinearLayout android:orientation="horizontal"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+                android:paddingTop="@dimen/home_action_bar_margin" android:paddingBottom="@dimen/home_action_bar_margin">
+
+                <LinearLayout android:id="@id/btnEditKeys"
+                    android:orientation="horizontal" android:gravity="center"
+                    android:background="@drawable/bg_btn_outline"
+                    android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+                    android:layout_weight="1.0"
+                    android:clickable="true" android:focusable="true">
+
+                    <ImageView android:id="@id/ivBtnEditIcon" android:src="@drawable/ic_pen"
+                        android:layout_width="16.0dip" android:layout_height="16.0dip"
+                        android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                    <TextView android:id="@id/tvBtnEditLabel" android:textSize="15.5sp"
+                        android:textStyle="bold" android:textColor="@color/ink"
+                        android:letterSpacing="0.04"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="6.0dip" android:text="@string/str_0067" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@id/btnDeleteKeys"
+                    android:orientation="horizontal" android:gravity="center"
+                    android:background="@drawable/bg_pill_seal"
+                    android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+                    android:layout_weight="1.0" android:layout_marginStart="10.0dip"
+                    android:visibility="gone"
+                    android:clickable="true" android:focusable="true">
+
+                    <ImageView android:src="@drawable/ic_trash_outline_white"
+                        android:tint="@color/on_seal"
+                        android:layout_width="16.0dip" android:layout_height="16.0dip"
+                        android:scaleType="centerInside" android:importantForAccessibility="no" />
+
+                    <TextView android:id="@+id/tvBtnDeleteKeysLabel" android:textSize="15.5sp" android:textStyle="bold"
+                        android:textColor="@color/on_seal" android:letterSpacing="0.04"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="6.0dip" android:text="@string/str_0056" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@id/btnAdd"
+                    android:orientation="horizontal" android:gravity="center"
+                    android:background="@drawable/bg_pill_ink_border"
+                    android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+                    android:layout_weight="1.65" android:layout_marginStart="10.0dip"
+                    android:clickable="true" android:focusable="true">
+
+                    <ImageView android:id="@id/ivBtnAddPlus" android:src="@drawable/ic_plus_white" android:tint="@color/on_primary"
+                        android:layout_width="15.0dip" android:layout_height="15.0dip"
+                        android:scaleType="centerInside" android:importantForAccessibility="no" />
+
+                    <TextView android:id="@id/tvBtnAddLabel" android:textSize="15.5sp" android:textStyle="bold"
+                        android:textColor="@color/on_primary" android:letterSpacing="0.04"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="4.0dip"
+                        android:text="@string/str_0068" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@id/btnMoreKeys"
+                    android:orientation="horizontal" android:gravity="center"
+                    android:background="@drawable/bg_row_block"
+                    android:layout_width="@dimen/home_action_btn_height" android:layout_height="@dimen/home_action_btn_height"
+                    android:layout_marginStart="8.0dip" android:visibility="gone"
+                    android:clickable="true" android:focusable="true">
+
+                    <ImageView android:src="@drawable/ic_more_vert"
+                        android:layout_width="16.0dip" android:layout_height="16.0dip"
+                        android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ========== 第 2 页：设置（KernelSU 风格的分组卡片） ========== -->
+        <LinearLayout android:orientation="vertical"
+            android:background="@color/paper"
+            android:layout_width="fill_parent" android:layout_height="fill_parent">
+
+            <!-- 标题固定在顶部，只有下面的卡片跟着手指滚 -->
+            <LinearLayout android:id="@id/llSettingsHeader" android:orientation="vertical"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+                android:paddingTop="8.0dip" android:paddingBottom="8.0dip">
+
+                <TextView android:textSize="30.0sp" android:textStyle="bold"
+                    android:textColor="@color/ink" android:letterSpacing="-0.01"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginStart="4.0dip"
+                    android:text="@string/str_0069" />
+
+                <TextView android:textSize="12.0sp" android:textColor="@color/ink_hint"
+                    android:letterSpacing="0.08"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginStart="4.0dip" android:layout_marginTop="1.0dip"
+                    android:text="@string/str_0070" />
+            </LinearLayout>
+
+        <com.keyskin.app.ui.DragScrollView android:id="@id/settingsScroll"
+            android:background="@color/paper" android:layout_width="fill_parent"
+            android:layout_height="0.0dip" android:layout_weight="1.0"
+            android:fillViewport="true" android:clipToPadding="false">
+
+            <LinearLayout android:orientation="vertical"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+                android:paddingTop="4.0dip" android:paddingBottom="28.0dip">
+
+
+                <LinearLayout style="@style/Widget.KeySkin.Card">
+                    <LinearLayout android:orientation="horizontal"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="2.0dip">
+                        <LinearLayout android:id="@id/btnOverlayPermission"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_outline"
+                            android:paddingStart="10.0dip" android:paddingEnd="10.0dip"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/settings_row_btn_height"
+                            android:layout_weight="1.0" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@id/tvOverlayLabel" android:textSize="13.0sp" android:textStyle="bold"
+                                android:letterSpacing="0.04" android:textColor="@color/ink"
+                                android:gravity="center" android:maxLines="2"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="@string/str_0071" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@id/btnA11yPermission"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_outline"
+                            android:paddingStart="10.0dip" android:paddingEnd="10.0dip"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/settings_row_btn_height"
+                            android:layout_weight="1.0"
+                            android:layout_marginStart="8.0dip" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@id/tvA11yLabel" android:textSize="13.0sp" android:textStyle="bold"
+                                android:letterSpacing="0.04" android:textColor="@color/ink"
+                                android:gravity="center" android:maxLines="2"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="@string/str_0072" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:orientation="horizontal"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8.0dip">
+                        <LinearLayout android:id="@id/btnRootMode"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_outline"
+                            android:paddingStart="10.0dip" android:paddingEnd="10.0dip"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/settings_row_btn_height"
+                            android:layout_weight="1.0" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@id/tvRootLabel" android:textSize="13.0sp" android:textStyle="bold"
+                                android:letterSpacing="0.04" android:textColor="@color/ink"
+                                android:gravity="center" android:maxLines="2"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="@string/str_0073" />
+                            <ImageView android:id="@id/ivRootCross" android:src="@drawable/ic_close_x"
+                                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                                android:layout_marginStart="6.0dip"
+                                android:scaleType="centerInside" android:visibility="gone"
+                                android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@id/btnShizukuMode"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_outline"
+                            android:paddingStart="10.0dip" android:paddingEnd="10.0dip"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/settings_row_btn_height"
+                            android:layout_weight="1.0"
+                            android:layout_marginStart="8.0dip" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@id/tvShizukuLabel" android:textSize="13.0sp" android:textStyle="bold"
+                                android:letterSpacing="0.04" android:textColor="@color/ink"
+                                android:gravity="center" android:maxLines="2"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="@string/str_0074" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View style="@style/Widget.KeySkin.CardDivider" android:layout_marginTop="8.0dip" />
+
+                    <Button android:id="@id/btnDiagLog" style="@style/Widget.KeySkin.Button.Ghost"
+                        android:textSize="13.0sp" android:layout_width="fill_parent"
+                        android:layout_height="@dimen/settings_row_btn_height" android:gravity="start|center_vertical"
+                        android:text="@string/str_0075" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.KeySkin.Card" android:id="@+id/rowThemeSettings"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:paddingStart="0.0dip" android:paddingEnd="0.0dip"
+                    android:paddingTop="12.0dip" android:paddingBottom="12.0dip"
+                    android:clipToOutline="true" android:foreground="@drawable/bg_row_block"
+                    android:clickable="true" android:focusable="true">
+
+                    <!-- 调色盘 + 语言图标叠加：调色盘占左上一大块，地球小图标压在右下角，
+                         一项里同时表达「外观」和「语言」两层含义。框 32dp 是为了把两枚图标拉开：
+                         28dp 时调色盘与地球沿对角线重叠约 3.6dp，看着粘在一起。右边距相应收到 6dp，
+                         整块占位仍是 38dp，右侧文字列位置不变 -->
+                    <FrameLayout android:layout_width="32.0dip" android:layout_height="32.0dip"
+                        android:layout_marginStart="12.0dip" android:layout_marginEnd="6.0dip"
+                        android:importantForAccessibility="no">
+
+                        <ImageView android:src="@drawable/ic_palette"
+                            android:layout_width="23.0dip" android:layout_height="23.0dip"
+                            android:layout_gravity="top|start" android:scaleType="fitCenter"
+        android:tint="@color/ink" />
+
+                        <ImageView android:src="@drawable/ic_language"
+                            android:layout_width="16.0dip" android:layout_height="16.0dip"
+                            android:layout_gravity="bottom|end" android:scaleType="fitCenter"
+        android:tint="@color/ink" />
+                    </FrameLayout>
+
+                    <LinearLayout android:orientation="vertical"
+                        android:layout_width="0.0dip" android:layout_height="wrap_content"
+                        android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0076" />
+                        <TextView style="@style/Widget.KeySkin.SettingNote"
+                            android:text="@string/str_0077" />
+                    </LinearLayout>
+
+                    <ImageView android:src="@drawable/ic_chevron_right"
+                        android:layout_width="20.0dip" android:layout_height="20.0dip"
+                        android:layout_marginEnd="12.0dip"
+                        android:scaleType="center" android:contentDescription="@string/str_0078"
+        android:tint="@color/ink_secondary" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.KeySkin.Card">
+                    <TextView android:textSize="13.0sp" android:id="@id/tvScaleLabel"
+                        android:textColor="@color/ink_secondary"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4.0dip"
+                        android:text="@string/str_0079" />
+
+                    <com.keyskin.app.ui.M3Slider android:id="@id/sbScale" android:layout_width="fill_parent"
+                        android:layout_height="48.0dip" android:max="150" />
+
+                    <TextView android:textSize="13.0sp" android:id="@id/tvGlobalOpacityLabel"
+                        android:textColor="@color/ink_secondary"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4.0dip"
+                        android:text="@string/str_0080" />
+
+                    <com.keyskin.app.ui.M3Slider android:id="@id/sbGlobalOpacity" android:layout_width="fill_parent"
+                        android:layout_height="48.0dip" android:max="90" />
+
+                    <View style="@style/Widget.KeySkin.CardDivider" />
+                    <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                        <LinearLayout android:orientation="vertical"
+                        android:layout_width="0.0dip" android:layout_height="wrap_content"
+                        android:layout_weight="1.0" android:paddingEnd="10.0dip">
+                        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0052" />
+                        <TextView style="@style/Widget.KeySkin.SettingNote" android:text="@string/str_0081" />
+                    </LinearLayout>
+                        <com.keyskin.app.ui.ToggleSwitch android:id="@id/cbPixelStyle"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.KeySkin.Card">
+                    <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                        <LinearLayout android:orientation="vertical"
+                        android:layout_width="0.0dip" android:layout_height="wrap_content"
+                        android:layout_weight="1.0" android:paddingEnd="10.0dip">
+                        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0082" />
+                        <TextView style="@style/Widget.KeySkin.SettingNote" android:text="@string/str_0083" />
+                    </LinearLayout>
+                        <com.keyskin.app.ui.ToggleSwitch android:id="@id/cbVibrate"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <TextView android:textSize="13.0sp" android:id="@id/tvVibrateLabel"
+                        android:textColor="@color/ink_secondary"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:text="@string/str_0084" />
+
+                    <com.keyskin.app.ui.M3Slider android:id="@id/sbVibrateMs" android:layout_width="fill_parent"
+                        android:layout_height="48.0dip" android:max="195" />
+
+                    <View style="@style/Widget.KeySkin.CardDivider" />
+                    <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                        <LinearLayout android:orientation="vertical"
+                        android:layout_width="0.0dip" android:layout_height="wrap_content"
+                        android:layout_weight="1.0" android:paddingEnd="10.0dip">
+                        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0085" />
+                        <TextView style="@style/Widget.KeySkin.SettingNote" android:text="@string/str_0086" />
+                    </LinearLayout>
+                        <com.keyskin.app.ui.ToggleSwitch android:id="@id/cbPausePortrait"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <View style="@style/Widget.KeySkin.CardDivider" />
+                    <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                        <LinearLayout android:orientation="vertical"
+                        android:layout_width="0.0dip" android:layout_height="wrap_content"
+                        android:layout_weight="1.0" android:paddingEnd="10.0dip">
+                        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0087" />
+                        <TextView style="@style/Widget.KeySkin.SettingNote" android:text="@string/str_0088" />
+                    </LinearLayout>
+                        <com.keyskin.app.ui.ToggleSwitch android:id="@id/cbTypingPause"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <View style="@style/Widget.KeySkin.CardDivider" />
+                    <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                        <LinearLayout android:orientation="vertical"
+                        android:layout_width="0.0dip" android:layout_height="wrap_content"
+                        android:layout_weight="1.0" android:paddingEnd="10.0dip">
+                        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0089" />
+                        <TextView style="@style/Widget.KeySkin.SettingNote" android:text="@string/str_0090" />
+                    </LinearLayout>
+                        <com.keyskin.app.ui.ToggleSwitch android:id="@+id/cbHideInApp"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.KeySkin.Card">
+                    <LinearLayout android:orientation="horizontal"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="2.0dip">
+                        <LinearLayout android:id="@id/btnExportConfig"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_soft"
+                            android:paddingStart="10.0dip" android:paddingEnd="10.0dip"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/settings_row_btn_height"
+                            android:layout_weight="1.0" android:clickable="true" android:focusable="true">
+
+                            <ImageView android:src="@drawable/ic_export_outline"
+                                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                                android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                            <TextView android:textSize="14.0sp" android:textStyle="bold"
+                            android:letterSpacing="0.04" android:textColor="@color/ink"
+                            android:gravity="center" android:maxLines="2"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginStart="6.0dip" android:text="@string/str_0091" />
+                        </LinearLayout>
+
+                        <LinearLayout android:id="@id/btnImportConfig"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_soft"
+                            android:paddingStart="10.0dip" android:paddingEnd="10.0dip"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/settings_row_btn_height"
+                            android:layout_weight="1.0" android:layout_marginStart="8.0dip"
+                            android:clickable="true" android:focusable="true">
+
+                            <ImageView android:src="@drawable/ic_import_outline"
+                                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                                android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                            <TextView android:textSize="14.0sp" android:textStyle="bold"
+                            android:letterSpacing="0.04" android:textColor="@color/ink"
+                            android:gravity="center" android:maxLines="2"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginStart="6.0dip" android:text="@string/str_0066" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView style="@style/Text.KeySkin.Caption" android:layout_marginTop="8.0dip"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginStart="2.0dip" android:layout_marginBottom="2.0dip"
+                        android:text="@string/str_0092" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.KeySkin.Card">
+                    <LinearLayout android:orientation="horizontal"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="2.0dip">
+                        <LinearLayout android:id="@id/btnManual"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_pill_ink_border"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/settings_row_btn_height"
+                            android:layout_weight="1.0"
+                            android:clickable="true" android:focusable="true">
+
+                            <ImageView android:src="@drawable/ic_book_white" android:tint="@color/on_primary"
+                                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                                android:scaleType="centerInside" android:importantForAccessibility="no" />
+
+                            <TextView android:textSize="14.0sp" android:textStyle="bold"
+                                android:textColor="@color/on_primary" android:letterSpacing="0.04"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginStart="6.0dip" android:text="@string/str_0093" />
+                        </LinearLayout>
+
+                        <LinearLayout android:id="@id/btnAbout"
+                            android:orientation="horizontal" android:gravity="center"
+                            android:background="@drawable/bg_btn_outline"
+                            android:layout_width="0.0dip" android:layout_height="@dimen/settings_row_btn_height"
+                            android:layout_weight="1.0" android:layout_marginStart="8.0dip"
+                            android:clickable="true" android:focusable="true">
+
+                            <ImageView android:src="@drawable/ic_info_circle"
+                                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                                android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                            <TextView android:textSize="14.0sp" android:textStyle="bold"
+                                android:textColor="@color/ink" android:letterSpacing="0.04"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginStart="6.0dip" android:text="@string/str_0094" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/btnReplayOnboarding"
+                        android:orientation="horizontal" android:gravity="center"
+                        android:background="@drawable/bg_btn_outline"
+                        android:layout_width="fill_parent" android:layout_height="@dimen/settings_row_btn_height"
+                        android:layout_marginTop="8.0dip" android:layout_marginBottom="2.0dip"
+                        android:clickable="true" android:focusable="true">
+
+                        <ImageView android:src="@drawable/ic_tour_outline"
+                            android:layout_width="16.0dip" android:layout_height="16.0dip"
+                            android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                        <TextView android:textSize="14.0sp" android:textStyle="bold"
+                            android:textColor="@color/ink" android:letterSpacing="0.04"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginStart="6.0dip" android:text="@string/str_0095" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.keyskin.app.ui.DragScrollView>
+        </LinearLayout>
+    </com.keyskin.app.ui.SwipePager>
+
+    <!-- 底部：主页 / 设置 两个按钮（横屏时整体移到左侧侧栏） -->
+    <View android:id="@+id/navDivider" android:background="@color/hairline"
+        android:layout_width="fill_parent" android:layout_height="1.0dip" />
+
+    <LinearLayout android:id="@+id/navBar" android:orientation="horizontal"
+        android:background="@color/paper_alt"
+        android:layout_width="fill_parent" android:layout_height="58.0dip">
+
+        <LinearLayout android:orientation="vertical" android:id="@id/tabHome"
+            android:gravity="center" android:clickable="true" android:focusable="true"
+            android:layout_width="0.0dip" android:layout_height="fill_parent"
+            android:layout_weight="1.0">
+
+            <ImageView android:id="@id/ivTabHome"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingStart="14.0dip" android:paddingEnd="14.0dip"
+                android:paddingTop="6.0dip" android:paddingBottom="6.0dip"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_tab_home"
+                android:background="@drawable/bg_tab_pill"
+                android:tint="@color/ink" />
+
+            <TextView android:textSize="12.5sp" android:id="@id/tvTabHome"
+                android:textColor="@color/ink" android:layout_marginTop="3.0dip"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/str_0096" />
+        </LinearLayout>
+
+        <LinearLayout android:orientation="vertical" android:id="@id/tabSettings"
+            android:gravity="center" android:clickable="true" android:focusable="true"
+            android:layout_width="0.0dip" android:layout_height="fill_parent"
+            android:layout_weight="1.0">
+
+            <ImageView android:id="@id/ivTabSettings"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingStart="14.0dip" android:paddingEnd="14.0dip"
+                android:paddingTop="6.0dip" android:paddingBottom="6.0dip"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_tab_settings"
+                android:tint="@color/ink_hint" />
+
+            <TextView android:textSize="12.5sp" android:id="@id/tvTabSettings"
+                android:textColor="@color/ink_hint" android:layout_marginTop="3.0dip"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/str_0069" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 横屏：所有按钮高度统一压到与「启动服务」一致的 36dp，上下留白收紧 -->
+<resources>
+    <dimen name="home_action_btn_height">36.0dip</dimen>
+    <dimen name="home_action_bar_margin">6.0dip</dimen>
+    <dimen name="onb_gap_top">6.0dip</dimen>
+    <dimen name="onb_gap_between">6.0dip</dimen>
+    <dimen name="pill_action_btn_height">36.0dip</dimen>
+    <dimen name="settings_row_btn_height">36.0dip</dimen>
+    <dimen name="inline_btn_height">36.0dip</dimen>
+</resources>

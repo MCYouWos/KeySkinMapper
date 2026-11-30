@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="28.0dip" android:height="16.0dip" />
+            <solid android:color="#00ffffff" />
+        </shape>
+    </item>
+    <item android:width="16.0dip" android:height="16.0dip"
+        android:gravity="start|center_vertical"
+        android:drawable="@drawable/cb_check_off" />
+</layer-list>

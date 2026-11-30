@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 横屏：说明书、上一步、下一步同一行，说明书紧挨下一步左边 -->
+<LinearLayout android:orientation="vertical" android:background="@color/window_bg"
+    android:layout_width="fill_parent" android:layout_height="fill_parent"
+    android:paddingTop="12.0dip" android:paddingBottom="12.0dip"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+        android:layout_width="fill_parent" android:layout_height="wrap_content">
+
+        <TextView android:id="@+id/tvOnbTitle" android:textSize="24.0sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:layout_width="0.0dip"
+            android:layout_height="wrap_content" android:layout_weight="1.0"
+            android:singleLine="true" android:includeFontPadding="false"
+            android:text="@string/str_0117" />
+
+        <TextView android:id="@+id/tvOnbSkip" android:textSize="12.0sp"
+            android:textColor="@color/ink_secondary" android:padding="6.0dip"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/str_0118" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvOnbStep" android:textSize="11.0sp"
+        android:textColor="@color/ink_hint" android:layout_marginTop="1.0dip"
+        android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:text="@string/str_0119" />
+
+    <com.keyskin.app.ui.DragScrollView android:id="@+id/svOnb" android:layout_width="fill_parent"
+        android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+        android:layout_height="0.0dip" android:layout_marginTop="8.0dip"
+        android:layout_weight="1.0">
+
+        <LinearLayout android:orientation="vertical" android:id="@+id/llOnbBody"
+            android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </com.keyskin.app.ui.DragScrollView>
+
+    <!-- 底栏上方的分割线，与主页底部按钮区域的那条一致 -->
+    <View android:background="@color/hairline"
+        android:layout_width="fill_parent" android:layout_height="1.0dip" />
+
+    <LinearLayout android:orientation="horizontal"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/home_action_bar_margin" android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip">
+
+        <Button android:id="@+id/btnOnbBack" style="@style/Widget.KeySkin.Button.PrimaryOutline"
+            android:textSize="15.5sp"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height" android:minHeight="@dimen/home_action_btn_height"
+            android:layout_weight="1.0" android:layout_marginEnd="18.0dip"
+            android:text="@string/str_0121" />
+
+        <LinearLayout android:id="@+id/btnOnbManual"
+            android:orientation="horizontal" android:gravity="center"
+            android:background="@drawable/bg_btn_outline"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.5"
+            android:clickable="true" android:focusable="true">
+
+            <ImageView android:src="@drawable/ic_book"
+                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                android:scaleType="centerInside" android:importantForAccessibility="no" />
+
+            <TextView android:textSize="15.5sp" android:textStyle="bold"
+                android:textColor="@color/ink" android:letterSpacing="0.04"
+                android:singleLine="true"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6.0dip" android:text="@string/str_0120" />
+        </LinearLayout>
+
+        <Button android:id="@+id/btnOnbNext" style="@style/Widget.KeySkin.Button.Primary"
+            android:textSize="15.5sp"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height" android:minHeight="@dimen/home_action_btn_height"
+            android:layout_weight="2.0" android:layout_marginStart="26.0dip"
+            android:text="@string/str_0122" />
+    </LinearLayout>
+</LinearLayout>

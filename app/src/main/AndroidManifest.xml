@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 发布页下回来的包要在 App 内直接装：Android 8 起需要这项才能拉起系统安装器 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+
+    <!-- Android 11+ 包可见性：不声明的话查不到 Shizuku，会被误判成“未安装” -->
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="moe.shizuku.manager" />
+    </queries>
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="${appLabel}"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:localeConfig="@xml/locale_config"
+        android:theme="@style/Theme.KeySkin">
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <!-- 装包用：把 cache/install 里的 .apk 授权给系统安装器读 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/keyskin_file_paths" />
+        </provider>
+
+        <activity
+            android:name=".ui.ManualActivity"
+            android:exported="false"
+            android:label="@string/label_manual" />
+
+        <activity
+            android:name=".ui.ThemeSettingsActivity"
+            android:exported="false"
+            android:label="@string/label_theme" />
+
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="false"
+            android:label="@string/label_about" />
+
+        <activity
+            android:name=".ui.WebViewActivity"
+            android:exported="false"
+            android:label="@string/label_release" />
+
+        <activity
+            android:name=".ui.OnboardingActivity"
+            android:exported="false"
+            android:label="@string/label_onboarding" />
+
+        <activity
+            android:name=".ui.ShizukuHelpActivity"
+            android:exported="false"
+            android:label="@string/label_shizuku_help" />
+
+        <activity
+            android:name=".ui.LogActivity"
+            android:exported="false"
+            android:label="@string/label_log" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="${appLabel}">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.KeyEditActivity"
+            android:exported="false"
+            android:label="@string/label_key_edit"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <activity
+            android:name=".ui.MappingActionsActivity"
+            android:exported="false"
+            android:label="@string/label_mapping"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <activity
+            android:name=".ui.FuncActionsActivity"
+            android:exported="false"
+            android:label="@string/label_func_actions"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <activity
+            android:name=".ui.FuncDisableActivity"
+            android:exported="false"
+            android:label="@string/label_func_disable"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <activity
+            android:name=".ui.MappingActionEditActivity"
+            android:exported="false"
+            android:label="@string/label_mapping"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <activity
+            android:name=".ui.VibrateActivity"
+            android:exported="false"
+            android:label="@string/label_vibrate"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <service
+            android:name=".overlay.TypingWatcherService"
+            android:exported="true"
+            android:label="${appLabel}"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/keyskin_accessibility" />
+        </service>
+
+        <service
+            android:name=".overlay.OverlayService"
+            android:exported="false" />
+
+        <service
+            android:name=".ime.KeyskinIME"
+            android:exported="true"
+            android:label="${appLabel}"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/keyskin_ime" />
+        </service>
+
+
+    </application>
+
+</manifest>

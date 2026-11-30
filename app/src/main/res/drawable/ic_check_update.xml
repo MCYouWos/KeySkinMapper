@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 检查更新：圆环 + 向上的箭头。圆与 ic_run_circle_check 同一条路径写法，
+     箭头两笔直线，线和 @color/ink 线框图标一致（日夜套色自动跟随） -->
+<vector android:tint="@color/ink" xmlns:android="http://schemas.android.com/apk/res/android" android:width="18.0dip" android:height="18.0dip" android:viewportWidth="24.0" android:viewportHeight="24.0">
+    <path android:strokeColor="@color/ink" android:strokeWidth="1.7" android:fillColor="#00000000"
+        android:pathData="M12.0,12.0 m-8.6,0 a8.6,8.6 0 1,0 17.2,0 a8.6,8.6 0 1,0 -17.2,0 Z" />
+    <path android:strokeColor="@color/ink" android:strokeWidth="1.7" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M12.0,16.8 L12.0,7.4" />
+    <path android:strokeColor="@color/ink" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M8.4,11.0 L12.0,7.4 L15.6,11.0" />
+</vector>

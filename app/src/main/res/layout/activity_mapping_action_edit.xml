@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/window_bg" android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <com.keyskin.app.ui.DragScrollView android:background="@color/window_bg" android:layout_width="fill_parent"
+        android:layout_height="0.0dip" android:layout_weight="1.0"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+            android:paddingTop="6.0dip" android:paddingBottom="14.0dip">
+
+            <TextView android:textSize="30.0sp" android:textStyle="bold"
+                android:textColor="@color/text_primary" android:letterSpacing="0.02"
+                android:id="@+id/tvPageTitle" android:layout_width="fill_parent"
+                android:layout_height="wrap_content" android:text="@string/str_0100" />
+
+            <TextView style="@style/Text.KeySkin.Caption" android:layout_marginTop="4.0dip"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:text="@string/str_0101" />
+
+            <!-- 这条操作的命名 / 备注 -->
+            <LinearLayout style="@style/Widget.KeySkin.Card"
+                android:paddingTop="10.0dip" android:paddingBottom="10.0dip">
+                <com.keyskin.app.ui.OutlinedEditText android:id="@+id/etActionName"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    app:fieldLabel="@string/str_0148"
+                    android:hint="@string/str_0102"
+                    android:singleLine="true" android:maxLength="16" android:inputType="text" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.KeySkin.Card"
+                android:paddingTop="12.0dip" android:paddingBottom="12.0dip">
+
+                <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                    <LinearLayout android:orientation="vertical"
+                        android:layout_width="0.0dip" android:layout_height="wrap_content"
+                        android:layout_weight="1.0" android:paddingEnd="10.0dip">
+                        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0103" />
+                        <TextView style="@style/Widget.KeySkin.SettingNote"
+                            android:text="@string/str_0104" />
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@id/llKeyListBox"
+                        android:orientation="horizontal"
+                        android:background="@drawable/bg_btn_outline" android:gravity="center_vertical"
+                        android:paddingStart="12.0dip" android:paddingEnd="12.0dip"
+                        android:paddingTop="7.0dip" android:paddingBottom="7.0dip"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content">
+
+                        <TextView android:id="@id/btnKeyList" android:textSize="14.0sp"
+                            android:textColor="@color/text_primary" android:maxLines="1"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/str_0105" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.keyskin.app.ui.OutlinedEditText android:id="@id/etKeyCode"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8.0dip"
+                    app:fieldLabel="@string/str_0150"
+                    android:hint="@string/str_0106" android:maxLength="3"
+                    android:inputType="number" />
+
+                <TextView android:textSize="12.5sp" android:id="@id/tvKey"
+                    android:textColor="@color/ink_hint" android:layout_width="fill_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6.0dip"
+                    android:text="@string/str_0107" />
+
+                <Button android:id="@id/btnTestKey" style="@style/Widget.KeySkin.Button.Soft"
+                    android:layout_width="fill_parent"
+                    android:layout_height="@dimen/inline_btn_height" android:layout_marginTop="10.0dip"
+                    android:text="@string/str_0108" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.KeySkin.Card"
+                android:clipToPadding="false" android:clipToOutline="true"
+                android:paddingTop="12.0dip" android:paddingBottom="12.0dip">
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4.0dip">
+                    <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0109" />
+                    <TextView style="@style/Widget.KeySkin.SettingNote"
+                        android:text="@string/str_0110" />
+                </LinearLayout>
+
+                <com.keyskin.app.ui.OutlinedEditText android:id="@id/etStartDelay"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10.0dip"
+                    app:fieldLabel="@string/str_0151"
+                    android:hint="0" android:inputType="number" />
+
+                <LinearLayout android:orientation="vertical" android:id="@id/llRepeatBlock"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content">
+
+                    <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0111"
+                        android:layout_marginTop="12.0dip" />
+
+                <LinearLayout android:id="@id/spRepeat" android:orientation="horizontal"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="2.0dip" android:gravity="center_vertical"
+                    android:layout_marginStart="-12.0dip" android:layout_marginEnd="-12.0dip"
+                    android:paddingStart="16.0dip" android:paddingEnd="14.0dip"
+                    android:background="@drawable/bg_row_block"
+                    android:clickable="true" android:focusable="false">
+
+                    <TextView android:id="@id/tvRepeatValue" android:layout_width="0.0dip"
+                        android:layout_height="wrap_content" android:layout_weight="1.0"
+                        android:paddingTop="8.0dip" android:paddingBottom="8.0dip"
+                        android:textSize="13.0sp" android:textColor="@color/ink_secondary"
+                        android:maxLines="1" android:ellipsize="end" />
+
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip"
+                        android:layout_marginStart="8.0dip" android:src="@drawable/ic_chevron_down"
+                        android:scaleType="fitCenter" android:alpha="0.65"
+                        android:importantForAccessibility="no"
+        android:tint="@color/ink_secondary" />
+                </LinearLayout>
+
+                    <com.keyskin.app.ui.OutlinedEditText android:id="@id/etRepeatCount"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10.0dip"
+                        app:fieldLabel="@string/str_0152"
+                        android:hint="3" android:inputType="number" />
+
+                    <com.keyskin.app.ui.OutlinedEditText android:id="@id/etRepeatInterval"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="10.0dip"
+                        app:fieldLabel="@string/str_0153"
+                        android:hint="100" android:inputType="number" />
+                </LinearLayout>
+
+                <View style="@style/Widget.KeySkin.CardDivider" android:layout_marginTop="10.0dip" />
+
+                <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0112"
+                    android:layout_marginTop="8.0dip" />
+
+                <LinearLayout android:id="@id/spHold" android:orientation="horizontal"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="2.0dip" android:gravity="center_vertical"
+                    android:layout_marginStart="-12.0dip" android:layout_marginEnd="-12.0dip"
+                    android:paddingStart="16.0dip" android:paddingEnd="14.0dip"
+                    android:background="@drawable/bg_row_block"
+                    android:clickable="true" android:focusable="false">
+
+                    <TextView android:id="@id/tvHoldValue" android:layout_width="0.0dip"
+                        android:layout_height="wrap_content" android:layout_weight="1.0"
+                        android:paddingTop="8.0dip" android:paddingBottom="8.0dip"
+                        android:textSize="13.0sp" android:textColor="@color/ink_secondary"
+                        android:maxLines="1" android:ellipsize="end" />
+
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip"
+                        android:layout_marginStart="8.0dip" android:src="@drawable/ic_chevron_down"
+                        android:scaleType="fitCenter" android:alpha="0.65"
+                        android:importantForAccessibility="no"
+        android:tint="@color/ink_secondary" />
+                </LinearLayout>
+
+                <TextView android:textSize="12.5sp" android:id="@id/tvOutStatus"
+                    android:textColor="@color/ink_hint" android:layout_width="fill_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8.0dip" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.keyskin.app.ui.DragScrollView>
+
+    <!-- 底部固定操作条：滚动内容再怎么滚，删除这条 / 保存都贴在屏幕下方 -->
+    <!-- 底栏：分割线通栏，按钮行左右 20dp、上下 12dp，跟主页那排同一套口径 -->
+    <View android:background="@color/hairline"
+        android:layout_width="fill_parent" android:layout_height="1.0dip" />
+
+    <LinearLayout android:orientation="horizontal"
+        android:background="@color/window_bg"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+        android:paddingTop="@dimen/home_action_bar_margin" android:paddingBottom="@dimen/home_action_bar_margin"
+        android:gravity="center_vertical">
+
+        <LinearLayout android:id="@id/btnRemoveAction"
+            android:orientation="horizontal" android:gravity="center"
+            android:background="@drawable/bg_pill_seal"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0"
+            android:clickable="true" android:focusable="true">
+
+            <ImageView android:id="@id/ivBtnRemoveActionIcon" android:src="@drawable/ic_trash_outline_white"
+                android:tint="@color/on_seal"
+                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                android:scaleType="centerInside" android:importantForAccessibility="no" />
+
+            <TextView android:id="@id/tvBtnRemoveActionLabel" android:textSize="15.5sp" android:textStyle="bold"
+                android:textColor="@color/on_seal" android:letterSpacing="0.04"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6.0dip" android:text="@string/str_0113" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@id/btnSaveAction"
+            android:orientation="horizontal" android:gravity="center"
+            android:background="@drawable/bg_pill_ink"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0" android:layout_marginStart="10.0dip"
+            android:clickable="true" android:focusable="true">
+
+            <ImageView android:src="@drawable/ic_check" android:tint="@color/on_primary"
+                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                android:scaleType="centerInside" android:importantForAccessibility="no" />
+
+            <TextView android:textSize="15.5sp" android:textStyle="bold"
+                android:textColor="@color/on_primary" android:letterSpacing="0.04"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6.0dip" android:text="@string/str_0057" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 横屏：云键一行、副标题在其下；按键数量与标题同行，右边缘和副标题右边缘对齐 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:layout_width="fill_parent" android:layout_height="wrap_content"
+    android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+    android:paddingTop="2.0dip" android:paddingBottom="0.0dip">
+
+    <LinearLayout android:orientation="vertical"
+        android:layout_width="wrap_content" android:layout_height="wrap_content">
+
+        <LinearLayout android:orientation="horizontal" android:gravity="bottom"
+            android:layout_width="wrap_content" android:layout_height="wrap_content">
+
+            <TextView android:id="@+id/tvHomeTitle" android:textSize="23.0sp"
+                android:textStyle="bold" android:textColor="@color/ink"
+                android:letterSpacing="-0.01"
+                android:singleLine="true" android:includeFontPadding="false"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/str_0002" />
+
+            <!-- 关于入口：横屏版也必须留这一颗，否则 MainActivity 找 ivHomeAbout 会拿到 null，
+                 转到横屏重建时直接崩。尺寸按横屏顶栏那套（34dip 热区 + 18dip 图形） -->
+            <ImageView android:id="@+id/ivHomeAbout"
+                android:layout_width="34.0dip" android:layout_height="34.0dip"
+                android:layout_marginStart="4.0dip"
+                android:padding="8.0dip"
+                android:src="@drawable/ic_info_circle"
+                android:scaleType="centerInside"
+                android:background="@drawable/ripple_icon_circle"
+                android:clickable="true" android:focusable="true"
+                android:contentDescription="@string/label_about"
+        android:tint="@color/ink" />
+
+            <!-- 按键数量紧跟「关于」图标，整行按内容定宽：原来靠一个 weight 空隙把它顶到
+                 标题区右边缘，标题区一窄就会被裁成「0 」。 -->
+            <TextView android:textSize="11.5sp" android:textColor="@color/ink_hint"
+                android:fontFamily="monospace" android:id="@id/tvCount"
+                android:singleLine="true" android:includeFontPadding="false"
+                android:layout_marginStart="10.0dip"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/str_0140" />
+        </LinearLayout>
+
+        <TextView android:textSize="11.5sp" android:textColor="@color/ink_hint"
+            android:letterSpacing="0.05" android:singleLine="true"
+            android:ellipsize="end"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="1.0dip"
+            android:text="@string/str_0139" />
+    </LinearLayout>
+
+    <View android:layout_width="0.0dip" android:layout_height="1.0dip"
+        android:layout_weight="1.0" android:layout_marginStart="12.0dip" />
+
+    <Button android:id="@id/btnQuit" style="@style/Widget.KeySkin.Button.Danger"
+        android:textSize="13.0sp"
+        android:layout_width="wrap_content" android:layout_height="@dimen/pill_action_btn_height"
+        android:minHeight="36.0dip"
+        android:layout_marginEnd="8.0dip" android:text="@string/str_0141" />
+
+    <Button android:id="@id/btnStartService" style="@style/Widget.KeySkin.Button.Primary"
+        android:textSize="15.0sp" android:layout_width="wrap_content"
+        android:layout_height="@dimen/pill_action_btn_height" android:minHeight="36.0dip" android:maxLines="2"
+        android:text="@string/str_0142" />
+</LinearLayout>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/window_bg" android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <com.keyskin.app.ui.DragScrollView android:background="@color/window_bg" android:layout_width="fill_parent"
+        android:layout_height="0.0dip" android:layout_weight="1.0"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+            android:paddingTop="6.0dip" android:paddingBottom="14.0dip">
+
+            <TextView android:textSize="30.0sp" android:textStyle="bold"
+                android:textColor="@color/text_primary" android:letterSpacing="0.02"
+                android:id="@+id/tvPageTitle" android:layout_width="fill_parent"
+                android:layout_height="wrap_content" android:text="@string/str_0132" />
+
+            <TextView style="@style/Text.KeySkin.Caption" android:layout_marginTop="4.0dip"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:text="@string/str_0133" />
+
+            <LinearLayout style="@style/Widget.KeySkin.Card">
+                <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                    <LinearLayout android:orientation="vertical"
+                        android:layout_width="0.0dip" android:layout_height="wrap_content"
+                        android:layout_weight="1.0" android:paddingEnd="10.0dip">
+                        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0134" />
+                        <TextView style="@style/Widget.KeySkin.SettingNote"
+                            android:text="@string/str_0135" />
+                    </LinearLayout>
+                    <com.keyskin.app.ui.ToggleSwitch android:id="@id/cbVibEnable"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.KeySkin.Card"
+                android:paddingTop="12.0dip" android:paddingBottom="12.0dip">
+                <com.keyskin.app.ui.OutlinedEditText android:id="@id/etVibDuration"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    app:fieldLabel="@string/str_0154"
+                    android:maxLength="4" android:inputType="number" />
+
+                <TextView android:textSize="12.5sp" android:id="@id/tvVibDurationHint"
+                    android:textColor="@color/ink_hint" android:layout_width="fill_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4.0dip"
+                    android:lineSpacingExtra="2.0dip"
+                    android:text="@string/str_0136" />
+
+                <com.keyskin.app.ui.OutlinedEditText android:id="@id/etVibStartDelay"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12.0dip"
+                    app:fieldLabel="@string/str_0151"
+                    android:maxLength="6" android:inputType="number" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.KeySkin.Card"
+                android:clipToPadding="false" android:clipToOutline="true"
+                android:paddingTop="12.0dip" android:paddingBottom="12.0dip">
+                <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0137"
+                    android:layout_marginTop="4.0dip" />
+
+                <LinearLayout android:id="@id/spVibRepeat" android:orientation="horizontal"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="2.0dip" android:gravity="center_vertical"
+                    android:layout_marginStart="-12.0dip" android:layout_marginEnd="-12.0dip"
+                    android:paddingStart="16.0dip" android:paddingEnd="14.0dip"
+                    android:background="@drawable/bg_row_block"
+                    android:clickable="true" android:focusable="false">
+
+                    <TextView android:id="@id/tvVibRepeatValue" android:layout_width="0.0dip"
+                        android:layout_height="wrap_content" android:layout_weight="1.0"
+                        android:paddingTop="8.0dip" android:paddingBottom="8.0dip"
+                        android:textSize="13.0sp" android:textColor="@color/ink_secondary"
+                        android:maxLines="1" android:ellipsize="end" />
+
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip"
+                        android:layout_marginStart="8.0dip" android:src="@drawable/ic_chevron_down"
+                        android:scaleType="fitCenter" android:alpha="0.65"
+                        android:importantForAccessibility="no"
+        android:tint="@color/ink_secondary" />
+                </LinearLayout>
+
+                <LinearLayout android:orientation="vertical" android:id="@id/llVibRepeatBlock"
+                    android:layout_width="fill_parent" android:layout_height="wrap_content">
+
+                    <LinearLayout android:orientation="vertical" android:id="@id/rowVibCount"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <com.keyskin.app.ui.OutlinedEditText android:id="@id/etVibCount"
+                            android:layout_width="fill_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="12.0dip"
+                            app:fieldLabel="@string/str_0155"
+                            android:maxLength="4" android:inputType="number" />
+                    </LinearLayout>
+
+                    <com.keyskin.app.ui.OutlinedEditText android:id="@id/etVibInterval"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="12.0dip"
+                        app:fieldLabel="@string/str_0156"
+                        android:maxLength="6" android:inputType="number" />
+                </LinearLayout>
+
+                <View style="@style/Widget.KeySkin.CardDivider" android:layout_marginTop="10.0dip" />
+
+                <TextView android:textSize="12.5sp" android:id="@id/tvVibSummary"
+                    android:textColor="@color/ink_hint" android:layout_width="fill_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8.0dip"
+                    android:lineSpacingExtra="2.0dip" />
+
+                <Button android:id="@id/btnVibTry" style="@style/Widget.KeySkin.Button.Soft"
+                    android:layout_width="fill_parent"
+                    android:layout_height="@dimen/inline_btn_height" android:layout_marginTop="8.0dip"
+                    android:text="@string/str_0138" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.keyskin.app.ui.DragScrollView>
+
+    <!-- 底栏：分割线通栏，按钮行左右 20dp、上下 12dp，跟主页那排同一套口径 -->
+    <View android:background="@color/hairline"
+        android:layout_width="fill_parent" android:layout_height="1.0dip" />
+
+    <LinearLayout android:orientation="horizontal"
+        android:background="@color/window_bg"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+        android:paddingTop="@dimen/home_action_bar_margin" android:paddingBottom="@dimen/home_action_bar_margin"
+        android:gravity="center_vertical">
+
+        <LinearLayout android:id="@id/btnVibCancel"
+            android:orientation="horizontal" android:gravity="center"
+            android:background="@drawable/bg_btn_outline"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0"
+            android:clickable="true" android:focusable="true">
+
+            <ImageView android:id="@id/ivBtnVibCancelIcon" android:src="@drawable/ic_close_x"
+                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+            <TextView android:id="@id/tvBtnVibCancelLabel" android:textSize="15.5sp" android:textStyle="bold"
+                android:textColor="@color/ink" android:letterSpacing="0.04"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6.0dip" android:text="@string/str_0020" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@id/btnVibSave"
+            android:orientation="horizontal" android:gravity="center"
+            android:background="@drawable/bg_pill_ink"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0" android:layout_marginStart="10.0dip"
+            android:clickable="true" android:focusable="true">
+
+            <ImageView android:src="@drawable/ic_check" android:tint="@color/on_primary"
+                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                android:scaleType="centerInside" android:importantForAccessibility="no" />
+
+            <TextView android:textSize="15.5sp" android:textStyle="bold"
+                android:textColor="@color/on_primary" android:letterSpacing="0.04"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6.0dip" android:text="@string/str_0057" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

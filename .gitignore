@@ -1,0 +1,38 @@
+# ── 构建产物 ──
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+
+# ── IDE ──
+.idea/
+*.hprof
+
+# ── 本机环境（每台机器路径不同，一律不进仓库）──
+local.properties
+keystore.properties
+
+# ── 签名材料：绝对不能公开 ──
+keyskin-release/
+*.jks
+*.keystore
+
+# ── 构建日志与临时备份 ──
+build.log
+build.err
+gradle.properties.bak
+
+# ── 内部构建说明（含私有机器路径）──
+云主机构建说明.md
+
+# ── 交付物（只挡仓库根目录产出的包，assets 里的 preset*.zip 要留着）──
+/KeySkin-*.apk
+/KeySkin-*.aab
+/KeySkin-*.zip
+
+# ── 系统垃圾 ──
+.DS_Store
+Thumbs.db

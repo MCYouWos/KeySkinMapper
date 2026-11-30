@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 又矮又窄的分屏窗口专用（极限状态）：顶栏只有一行。
+     从左到右：关于图标 ⓘ —— 空白 —— 关闭退出 × —— 服务状态按钮（贴右边）。
+     标题、副标题、按键数量全部让位：这一格里竖向空间比标题更值钱。
+     两个按钮都按 @dimen/home_action_btn_height 定高，跟下面「编辑 / 新建按键」那排一模一样。
+     tvCount 仍保留但常隐：代码里要靠它刷新按键数量，没它会在赋值处崩。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:layout_width="fill_parent" android:layout_height="wrap_content"
+    android:paddingStart="14.0dip" android:paddingEnd="10.0dip"
+    android:paddingTop="2.0dip" android:paddingBottom="2.0dip">
+
+    <TextView android:id="@id/tvHomeTitle" android:textSize="15.5sp"
+        android:textStyle="bold" android:textColor="@color/ink"
+        android:letterSpacing="-0.01"
+        android:singleLine="true" android:includeFontPadding="false"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/str_0002" />
+
+    <ImageView android:id="@+id/ivHomeAbout"
+        android:layout_width="30.0dip" android:layout_height="30.0dip"
+        android:padding="6.0dip"
+        android:layout_marginStart="2.0dip"
+        android:src="@drawable/ic_info_circle"
+        android:scaleType="centerInside"
+        android:background="@drawable/ripple_icon_circle"
+        android:clickable="true" android:focusable="true"
+        android:contentDescription="@string/label_about"
+        android:tint="@color/ink" />
+
+    <View android:layout_width="0.0dip" android:layout_height="1.0dip"
+        android:layout_weight="1.0" android:layout_marginStart="8.0dip" />
+
+    <!-- 关闭退出只留 ×，摆在服务按钮左边 -->
+    <Button android:id="@id/btnQuit" style="@style/Widget.KeySkin.Button.Danger"
+        android:layout_width="34.0dip" android:layout_height="30.0dip"
+        android:layout_marginEnd="6.0dip"
+        android:minWidth="0.0dip" android:minHeight="0.0dip"
+        android:paddingStart="0.0dip" android:paddingEnd="0.0dip"
+        android:gravity="center"
+        android:text=""
+        android:drawableStart="@drawable/ic_close_x"
+        android:drawableTint="@color/seal"
+        android:contentDescription="@string/str_0141" />
+
+    <!-- 宽度由 fitServiceLabel 按文案自适应（跟着文字走），不占满整行 -->
+    <Button android:id="@id/btnStartService" style="@style/Widget.KeySkin.Button.Primary"
+        android:textSize="14.0sp" android:layout_width="wrap_content"
+        android:layout_weight="0.0"
+        android:layout_height="30.0dip" android:minHeight="0.0dip"
+        android:minWidth="0.0dip" android:maxLines="1"
+        android:gravity="center"
+        android:paddingStart="14.0dip" android:paddingEnd="14.0dip"
+        android:text="@string/str_0142" />
+
+    <TextView android:textSize="11.0sp" android:textColor="@color/ink_hint"
+        android:fontFamily="monospace" android:id="@id/tvCount"
+        android:singleLine="true" android:includeFontPadding="false"
+        android:visibility="gone"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/str_0140" />
+</LinearLayout>

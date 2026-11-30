@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 预测性返回动画：三条圆头横杠（上下长、中间短，左对齐）+ 右侧一支朝左折线箭头，
+     箭头顶点与中间那道杠同高。描边 1.8dp、圆头圆角，颜色跟随日/夜主题 -->
+<vector android:tint="@color/ink" xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dip" android:height="24dip" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="@color/ink" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3.5 6.6H13.5M3.5 12H10M3.5 17.4H13.5" />
+    <path android:strokeColor="@color/ink" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M18.2 7.2L13.4 12L18.2 16.8" />
+</vector>

@@ -1,0 +1,94 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// 正式版签名：keystore.properties 只在本地存在，不进源码包、不进仓库。
+// 缺这个文件时 release 出的是未签名包，构建本身不会失败。
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+// 签名文件到底能不能用：路径可能写的是另一台机器的绝对路径（换机器后失效），
+// 这时退回工程里固定的相对位置；都没有就当作未签名，构建照常进行。
+def signingKeystore = {
+    def p = keystoreProps['storeFile']
+    def f = null
+    // Windows 盘符路径（C:/... 或 C:\...）在 Linux 上会被 file() 当 URL 解析并抛错，
+    // 这种直接跳过，走下面的相对位置兜底
+    def isWindowsPath = p != null && p ==~ /^[A-Za-z]:[\\\/].*/
+    if (p != null && !isWindowsPath) {
+        def cand = rootProject.file(p)
+        if (cand.exists()) f = cand
+    }
+    if (f == null) {
+        def alt = rootProject.file("keyskin-release/keyskin-release.jks")
+        if (alt.exists()) f = alt
+    }
+    return f
+}()
+
+android {
+    namespace 'com.keyskin.app'
+    compileSdk 33
+    buildToolsVersion '33.0.2'
+
+    defaultConfig {
+        applicationId "com.keyskin.app"
+        minSdk 24
+        targetSdk 33
+        versionCode 761
+        versionName "4.4.240"
+        // 应用显示名：正式版为“云键”，debug 版在 buildTypes 里覆盖为“云键（调试）”
+        manifestPlaceholders = [appLabel: "云键"]
+    }
+
+    signingConfigs {
+        release {
+            if (signingKeystore != null) {
+                storeFile signingKeystore
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // debug 版独立包名，可与正式版同时安装、互不覆盖
+            applicationIdSuffix '.debug'
+            manifestPlaceholders = [appLabel: "云键（调试）"]
+        }
+        release {
+            if (signingKeystore != null) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.10.1'
+    // 网页下拉刷新（本地 aar，不走仓库）
+    implementation files('libs/swiperefreshlayout-1.1.0.aar')
+    implementation files('libs/recyclerview-1.2.1.aar')
+    implementation files('libs/customview-1.1.0.aar')
+    implementation files('libs/customview-poolingcontainer-1.0.0.aar')
+    implementation 'androidx.activity:activity-ktx:1.7.2'
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

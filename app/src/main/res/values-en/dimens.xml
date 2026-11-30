@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="key_header_text">8.0sp</dimen>
+    <dimen name="home_service_btn_text">11.5sp</dimen>
+    <dimen name="action_btn_text">11.0sp</dimen>
+    <dimen name="cancel_btn_text">11.5sp</dimen>
+    <dimen name="delete_btn_text">11.5sp</dimen>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 下拉菜单的弹窗底：浅色下是纯白（跟淡蓝的页面底色拉开区分）、同圆角、同一条 hairline 描边，
+     四周不留内边距（留了就会跟条目错位） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/popup_bg" />
+    <corners android:radius="16.0dip" />
+    <stroke android:width="1.0dip" android:color="@color/hairline" />
+</shape>

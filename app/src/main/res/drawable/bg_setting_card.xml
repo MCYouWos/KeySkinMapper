@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KernelSU 风格的分组卡片：大圆角、一块浅面、极细描边 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/paper_alt" />
+    <corners android:radius="18.0dip" />
+    <stroke android:width="1.0dip" android:color="@color/hairline" />
+</shape>

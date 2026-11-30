@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 圆形图标按钮的水波纹：oval mask，波纹被裁在控件自身的圆里，
+     不会像 selectableItemBackgroundBorderless 那样无界扩散、盖到顶栏上面去 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple_ink">
+    <item android:id="@android:id/mask">
+        <shape android:shape="oval">
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+</ripple>

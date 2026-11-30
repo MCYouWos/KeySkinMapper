@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+    android:id="@id/rowKey" android:background="@drawable/bg_card_item"
+    android:paddingTop="9.0dip" android:paddingBottom="9.0dip"
+    android:paddingStart="4.0dip" android:paddingEnd="4.0dip"
+    android:focusable="false" android:clickable="true"
+    android:layout_width="fill_parent" android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <FrameLayout android:layout_width="30.0dip" android:layout_height="30.0dip">
+        <CheckBox style="@style/Widget.KeySkin.CheckBox.Box" android:layout_gravity="center" android:id="@id/cbEnabled"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:contentDescription="@string/str_0063" />
+    </FrameLayout>
+
+    <FrameLayout android:layout_width="32.0dip" android:layout_height="32.0dip"
+        android:background="@drawable/bg_thumb" android:padding="0.0dip"
+        android:layout_marginStart="6.0dip">
+
+        <ImageView android:id="@id/ivThumb"
+            android:layout_gravity="center" android:layout_width="32.0dip"
+            android:layout_height="32.0dip" android:scaleType="fitCenter"
+            android:contentDescription="@string/str_0143" />
+    </FrameLayout>
+
+    <TextView android:textSize="15.0sp" android:textStyle="bold"
+        android:textColor="@color/ink" android:singleLine="true"
+        android:ellipsize="end" android:id="@id/tvKeyName"
+        android:layout_width="0.0dip" android:layout_height="wrap_content"
+        android:layout_weight="1.0" android:layout_marginStart="12.0dip" />
+
+    <FrameLayout android:layout_width="30.0dip" android:layout_height="32.0dip">
+        <CheckBox style="@style/Widget.KeySkin.CheckBox.Box" android:layout_gravity="center" android:id="@id/cbHidden"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:contentDescription="@string/str_0046" />
+    </FrameLayout>
+
+    <FrameLayout android:layout_width="30.0dip" android:layout_height="32.0dip">
+        <CheckBox style="@style/Widget.KeySkin.CheckBox.Box" android:layout_gravity="center" android:id="@id/cbLocked"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:contentDescription="@string/str_0064" />
+    </FrameLayout>
+
+    <!-- 和「主题设置」那一行同款箭头矢量图：之前这里是一颗「›」文本字符，字形与线条都不一致 -->
+    <ImageView android:id="@+id/ivRowArrow" android:src="@drawable/ic_chevron_right"
+        android:layout_width="20.0dip" android:layout_height="20.0dip"
+        android:scaleType="center" android:layout_marginStart="4.0dip"
+        android:importantForAccessibility="no"
+        android:tint="@color/ink_secondary" />
+</LinearLayout>

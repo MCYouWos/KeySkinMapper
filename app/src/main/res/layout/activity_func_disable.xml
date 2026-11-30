@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 内容可滚，底部「取消 / 确定」固定在屏幕下沿，不跟着内容滚走。
+     高度取 home_action_btn_height：竖屏 46dp、横屏 34dp，跟主页那排按钮一样扁 -->
+<LinearLayout android:orientation="vertical"
+    android:background="@color/window_bg"
+    android:layout_width="fill_parent" android:layout_height="fill_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.keyskin.app.ui.DragScrollView android:fillViewport="true"
+        android:layout_width="fill_parent" android:layout_height="0.0dip"
+        android:layout_weight="1.0">
+
+    <LinearLayout android:orientation="vertical"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+        android:paddingTop="6.0dip" android:paddingBottom="10.0dip">
+
+    <TextView android:textSize="30.0sp" android:textStyle="bold"
+        android:textColor="@color/text_primary" android:letterSpacing="0.02"
+        android:id="@+id/tvPageTitle" android:layout_width="fill_parent"
+        android:layout_height="wrap_content" android:text="@string/str_0012" />
+
+    <TextView android:textSize="12.5sp" android:textColor="@color/ink_hint"
+        android:id="@id/tvFuncDesc" android:layout_width="fill_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="4.0dip"
+        android:lineSpacingExtra="2.0dip"
+        android:text="@string/str_0013" />
+
+    <!-- 这条操作的命名 / 备注 -->
+    <LinearLayout style="@style/Widget.KeySkin.Card"
+        android:paddingTop="10.0dip" android:paddingBottom="10.0dip"
+        android:layout_marginTop="10.0dip">
+        <com.keyskin.app.ui.OutlinedEditText android:id="@+id/etFuncName"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            app:fieldLabel="@string/str_0148"
+            android:hint="@string/str_0014"
+            android:singleLine="true" android:maxLength="16" android:inputType="text" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Widget.KeySkin.Card">
+
+        <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+            <TextView android:textSize="15.0sp" android:id="@id/tvFuncSelected"
+                android:textColor="@color/ink" android:layout_width="0.0dip"
+                android:layout_height="wrap_content" android:text="@string/str_0015"
+                android:layout_weight="1.0" android:paddingEnd="10.0dip" />
+
+            <Button android:id="@id/btnFuncPick" style="@style/Widget.KeySkin.Button.Soft"
+                android:textSize="13.0sp" android:layout_width="wrap_content"
+                android:layout_height="36.0dip" android:text="@string/str_0016" />
+        </LinearLayout>
+
+        <View style="@style/Widget.KeySkin.CardDivider" />
+
+        <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+            <LinearLayout android:orientation="vertical"
+                android:layout_width="0.0dip" android:layout_height="wrap_content"
+                android:layout_weight="1.0" android:paddingEnd="10.0dip">
+                <TextView style="@style/Widget.KeySkin.SettingTitle"
+                    android:id="@+id/tvFuncRestoreText"
+                    android:text="@string/str_0017" />
+                <TextView style="@style/Widget.KeySkin.SettingNote"
+                    android:id="@+id/tvFuncRestoreNote"
+                    android:text="@string/str_0018" />
+            </LinearLayout>
+            <com.keyskin.app.ui.ToggleSwitch android:id="@id/cbFuncRestore"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout style="@style/Widget.KeySkin.Card"
+        android:layout_marginTop="10.0dip" android:layout_marginBottom="0.0dip"
+        android:paddingTop="6.0dip">
+
+        <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0019" />
+
+        <LinearLayout android:orientation="vertical" android:id="@id/llFuncSelectedList"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:paddingTop="2.0dip" />
+    </LinearLayout>
+
+    </LinearLayout>
+    </com.keyskin.app.ui.DragScrollView>
+
+    <!-- 底栏：分割线通栏，按钮行左右 20dp、上下 12dp，跟主页那排同一套口径 -->
+    <View android:background="@color/hairline"
+        android:layout_width="fill_parent" android:layout_height="1.0dip" />
+
+    <LinearLayout android:orientation="horizontal"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+        android:paddingTop="@dimen/home_action_bar_margin"
+        android:paddingBottom="@dimen/home_action_bar_margin">
+
+        <LinearLayout android:id="@id/btnFuncCancel"
+            android:orientation="horizontal" android:gravity="center"
+            android:background="@drawable/bg_btn_outline"
+            android:layout_width="0.0dip"
+            android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0"
+            android:clickable="true" android:focusable="true">
+
+            <ImageView android:id="@id/ivBtnFuncCancelIcon" android:src="@drawable/ic_close_x"
+                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                android:scaleType="centerInside" android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+            <TextView android:id="@id/tvBtnFuncCancelLabel" android:textSize="15.5sp" android:textStyle="bold"
+                android:textColor="@color/ink" android:letterSpacing="0.04"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6.0dip" android:text="@string/str_0020" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@id/btnFuncOk"
+            android:orientation="horizontal" android:gravity="center"
+            android:background="@drawable/bg_pill_ink"
+            android:layout_width="0.0dip"
+            android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0" android:layout_marginStart="10.0dip"
+            android:clickable="true" android:focusable="true">
+
+            <ImageView android:src="@drawable/ic_check" android:tint="@color/on_primary"
+                android:layout_width="16.0dip" android:layout_height="16.0dip"
+                android:scaleType="centerInside" android:importantForAccessibility="no" />
+
+            <TextView android:textSize="15.5sp" android:textStyle="bold"
+                android:textColor="@color/on_primary" android:letterSpacing="0.04"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="6.0dip" android:text="@string/str_0057" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="fill_parent" android:layout_height="wrap_content">
+
+            <!-- 顶栏 -->
+            <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+                android:paddingTop="14.0dip" android:paddingBottom="2.0dip">
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content">
+
+                    <!-- 标题 + 关于图标同一行：标题本身不再可点，点右侧图标才进关于页 -->
+                    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content">
+
+                        <TextView android:id="@+id/tvHomeTitle" android:textSize="30.0sp"
+                            android:textStyle="bold" android:textColor="@color/ink"
+                            android:letterSpacing="-0.01"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/str_0002" />
+
+                        <!-- 关于入口：与页面顶栏的帮助图标同尺寸（20dip 图形 + 10dip 内边距凑出 40dip 热区），
+                             点按走圆形水波纹 -->
+                        <ImageView android:id="@+id/ivHomeAbout"
+                            android:layout_width="40.0dip" android:layout_height="40.0dip"
+                            android:layout_marginStart="8.0dip"
+                            android:padding="10.0dip"
+                            android:src="@drawable/ic_info_circle"
+                            android:scaleType="centerInside"
+                            android:background="@drawable/ripple_icon_circle"
+                            android:clickable="true" android:focusable="true"
+                            android:contentDescription="@string/label_about"
+        android:tint="@color/ink" />
+                    </LinearLayout>
+
+                    <TextView android:textSize="12.5sp" android:textColor="@color/ink_hint"
+                        android:letterSpacing="0.05" android:singleLine="true"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="2.0dip"
+                        android:text="@string/str_0139" />
+                </LinearLayout>
+
+                <View android:layout_width="0.0dip" android:layout_height="1.0dip"
+                    android:layout_weight="1.0" />
+
+                <TextView android:textSize="12.5sp" android:textColor="@color/ink_hint"
+                    android:fontFamily="monospace" android:id="@id/tvCount"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/str_0140" />
+            </LinearLayout>
+
+            <!-- 主操作：左侧关闭退出，右侧服务状态按钮 -->
+            <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+                android:layout_marginTop="16.0dip">
+
+                <Button android:id="@id/btnQuit" style="@style/Widget.KeySkin.Button.Danger"
+                    android:layout_width="wrap_content" android:layout_height="@dimen/pill_action_btn_height"
+                    android:layout_marginStart="6.0dip" android:text="@string/str_0141" />
+
+                <View android:layout_width="0.0dip" android:layout_height="1.0dip"
+                    android:layout_weight="1.0" />
+
+                <Button android:id="@id/btnStartService" style="@style/Widget.KeySkin.Button.Primary"
+                    android:textSize="15.0sp" android:layout_width="wrap_content"
+                    android:layout_height="@dimen/pill_action_btn_height" android:maxLines="2" android:text="@string/str_0142" />
+            </LinearLayout>
+
+</LinearLayout>

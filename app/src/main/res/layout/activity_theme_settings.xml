@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.keyskin.app.ui.DragScrollView android:background="@color/window_bg" android:layout_width="fill_parent"
+    android:layout_height="fill_parent" android:fillViewport="true"
+    android:clipToPadding="false"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+        android:paddingTop="6.0dip" android:paddingBottom="24.0dip">
+
+        <TextView android:id="@+id/tvPageTitle" android:textSize="30.0sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:letterSpacing="0.02"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:text="@string/theme_settings_title" />
+
+        <!-- 这张卡里的「配色方案」行要横向铺到卡片两边，行会被负外边距拉出卡片内边距，
+             所以卡片得允许子 view 画进自己的 padding 区 -->
+        <LinearLayout style="@style/Widget.KeySkin.Card" android:clipToPadding="false">
+            <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="0.0dip" android:layout_height="wrap_content"
+                    android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                    <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0126" />
+                    <TextView style="@style/Widget.KeySkin.SettingNote"
+                        android:text="@string/str_0127" />
+                </LinearLayout>
+
+                <com.keyskin.app.ui.ToggleSwitch android:id="@id/cbFollowSystemTheme"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View style="@style/Widget.KeySkin.CardDivider" />
+
+            <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                <ImageView android:src="@drawable/ic_mode_dark"
+                    android:layout_width="24.0dip" android:layout_height="24.0dip"
+                    android:scaleType="fitCenter" android:layout_marginEnd="10.0dip"
+                    android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="0.0dip" android:layout_height="wrap_content"
+                    android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                    <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0128" />
+                    <TextView style="@style/Widget.KeySkin.SettingNote"
+                        android:id="@+id/tvDarkThemeNote"
+                        android:text="@string/str_0129" />
+                </LinearLayout>
+
+                <com.keyskin.app.ui.ToggleSwitch android:id="@id/cbDarkTheme"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View style="@style/Widget.KeySkin.CardDivider" />
+
+            <!-- 入口行：水波纹要铺满整张卡的宽度，所以行用 -12dp 外边距顶掉卡片的左右内边距，
+                 再用 12dp 内边距把内容推回原位；foreground 画在整块 view 边界上，负外边距撑开后自然盖到卡片两侧 -->
+            <LinearLayout android:id="@+id/rowPalette" style="@style/Widget.KeySkin.SettingRow"
+                android:layout_marginStart="-12.0dip" android:layout_marginEnd="-12.0dip"
+                android:paddingStart="12.0dip" android:paddingEnd="12.0dip"
+                android:clipToPadding="false"
+                android:foreground="@drawable/bg_row_block"
+                android:clickable="true" android:focusable="false">
+                <!-- 配色方案这一行原来误用了深色模式的月亮图标，换成调色盘 -->
+                <ImageView android:src="@drawable/ic_palette"
+                    android:layout_width="24.0dip" android:layout_height="24.0dip"
+                    android:scaleType="fitCenter" android:layout_marginEnd="10.0dip"
+                    android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="0.0dip" android:layout_height="wrap_content"
+                    android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                    <TextView style="@style/Widget.KeySkin.SettingTitle" android:id="@+id/tvPaletteTitle" />
+                    <TextView style="@style/Widget.KeySkin.SettingNote" android:id="@+id/tvPaletteNote" />
+                </LinearLayout>
+
+                <View android:id="@+id/vPaletteSwatch" android:layout_width="22.0dip"
+                    android:layout_height="22.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Widget.KeySkin.Card" android:layout_marginTop="10.0dip">
+            <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+                <ImageView android:src="@drawable/ic_predictive_back"
+                    android:layout_width="24.0dip" android:layout_height="24.0dip"
+                    android:scaleType="fitCenter" android:layout_marginEnd="10.0dip"
+                    android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="0.0dip" android:layout_height="wrap_content"
+                    android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                    <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/str_0130" />
+                    <TextView style="@style/Widget.KeySkin.SettingNote"
+                        android:text="@string/str_0131" />
+                </LinearLayout>
+
+                <com.keyskin.app.ui.ToggleSwitch android:id="@+id/cbPredictiveBack"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 语言：点开弹单选，切换后整页重建，所有界面跟着换语言。
+             这张卡片只有这一个入口，所以整卡就是入口：水波纹画在卡片的 foreground 上，
+             连卡片自身上下内边距都盖住（跟主页的「主题和语言」卡一个做法），
+             圆角由 clipToOutline 收边，不铺满到卡片以外 -->
+        <LinearLayout style="@style/Widget.KeySkin.Card" android:id="@+id/rowLang"
+            android:layout_marginTop="10.0dip"
+            android:clipToPadding="false" android:clipToOutline="true"
+            android:foreground="@drawable/bg_row_block"
+            android:clickable="true" android:focusable="false">
+
+            <!-- 内层行只负责排版：不设背景、不铺负外边距，避免跟卡片那层水波纹打架 -->
+            <LinearLayout style="@style/Widget.KeySkin.SettingRow">
+
+                <ImageView android:src="@drawable/ic_language"
+                    android:layout_width="24.0dip" android:layout_height="24.0dip"
+                    android:scaleType="fitCenter" android:layout_marginEnd="10.0dip"
+                    android:importantForAccessibility="no"
+        android:tint="@color/ink" />
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="0.0dip" android:layout_height="wrap_content"
+                    android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                    <TextView style="@style/Widget.KeySkin.SettingTitle" android:text="@string/lang_title" />
+                    <TextView style="@style/Widget.KeySkin.SettingNote"
+                        android:id="@+id/tvLangNote" android:text="@string/lang_note" />
+                </LinearLayout>
+
+                <ImageView android:src="@drawable/ic_chevron_right"
+                    android:layout_width="20.0dip" android:layout_height="20.0dip"
+                    android:scaleType="center" android:contentDescription="@string/lang_title"
+        android:tint="@color/ink_secondary" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.keyskin.app.ui.DragScrollView>

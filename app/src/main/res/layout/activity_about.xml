@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.keyskin.app.ui.DragScrollView android:background="@color/window_bg" android:layout_width="fill_parent"
+    android:layout_height="fill_parent" android:fillViewport="true"
+    android:clipToPadding="false"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+        android:paddingTop="6.0dip" android:paddingBottom="32.0dip">
+
+        <TextView android:id="@+id/tvPageTitle" android:textSize="30.0sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:letterSpacing="0.02"
+            android:layout_width="fill_parent" android:layout_height="wrap_content"
+            android:text="@string/str_0001" />
+
+        <!-- 卡片 1：应用与版本（图标与赞赏码同尺寸、同位置，都在右侧） -->
+        <LinearLayout style="@style/Widget.KeySkin.Card"
+            android:orientation="vertical"
+            android:clipToPadding="false" android:clipToOutline="true"
+            android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+            android:paddingTop="14.0dip" android:paddingBottom="4.0dip">
+
+            <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_width="fill_parent" android:layout_height="wrap_content">
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="0.0dip" android:layout_height="wrap_content"
+                    android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                    <TextView android:textSize="20.0sp" android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:text="@string/str_0002" />
+
+                    <TextView style="@style/Text.KeySkin.Caption" android:layout_marginTop="2.0dip"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:text="@string/str_0003" />
+
+                    <TextView android:textSize="13.0sp" android:textColor="@color/ink_secondary"
+                        android:id="@id/tvAboutVersion" android:layout_width="fill_parent"
+                        android:layout_height="wrap_content" android:layout_marginTop="6.0dip"
+                        android:lineSpacingExtra="2.0dip" />
+                </LinearLayout>
+
+                <!-- 图标裸显：不要底板、不要描边，只留图标本身；尺寸与赞赏码预览图共用同一个 dimen -->
+                <ImageView android:id="@+id/ivAppIcon" android:src="@mipmap/ic_launcher"
+                    android:layout_width="@dimen/about_side_art" android:layout_height="@dimen/about_side_art"
+                    android:scaleType="centerCrop" android:contentDescription="@string/str_0004" />
+            </LinearLayout>
+
+            <!-- 信息区与「检查更新」之间的分割线：上留 16dp 把图标与这一行拉开，下由这一行自己的 12dp 补 -->
+            <View android:background="@color/hairline"
+                android:layout_width="fill_parent" android:layout_height="1.0dip"
+                android:layout_marginTop="16.0dip" />
+
+            <!-- 检查更新：照「主题和语言」那一行的样子 —— 左图标 + 大字 + 小字 + 右侧箭头；
+                 负 margin 用 -16 抵消卡片自己的 16dp 内边距，水波纹才能铺到卡片左右边缘 -->
+            <LinearLayout android:id="@+id/rowCheckUpdate"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginStart="-16.0dip" android:layout_marginEnd="-16.0dip"
+                android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+                android:paddingTop="12.0dip" android:paddingBottom="12.0dip"
+                android:background="@drawable/bg_row_block"
+                android:clickable="true" android:focusable="true">
+
+                <FrameLayout android:layout_width="32.0dip" android:layout_height="32.0dip"
+                    android:layout_marginEnd="6.0dip" android:importantForAccessibility="no">
+
+                    <ImageView android:src="@drawable/ic_check_update"
+                        android:layout_width="26.0dip" android:layout_height="26.0dip"
+                        android:layout_gravity="center" android:scaleType="fitCenter"
+        android:tint="@color/ink" />
+                </FrameLayout>
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="0.0dip" android:layout_height="wrap_content"
+                    android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                    <TextView style="@style/Widget.KeySkin.SettingTitle"
+                        android:text="@string/str_0157" />
+                    <TextView style="@style/Widget.KeySkin.SettingNote"
+                        android:text="@string/str_0158" />
+                </LinearLayout>
+
+                <ImageView android:src="@drawable/ic_chevron_right"
+                    android:layout_width="20.0dip" android:layout_height="20.0dip"
+                    android:scaleType="center" android:contentDescription="@string/str_0157"
+        android:tint="@color/ink_secondary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 卡片 2：作者 / 赞赏码（其他语言下换成作者头像）/ 外部链接 -->
+        <LinearLayout style="@style/Widget.KeySkin.Card"
+            android:orientation="vertical"
+            android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+            android:paddingTop="14.0dip" android:paddingBottom="14.0dip">
+
+            <!-- 左列这一整块（作者 / 副标题 / 扫码提示 / 外部链接）与右侧图片垂直居中，和云键卡片一致 -->
+            <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_width="fill_parent" android:layout_height="wrap_content">
+
+                <LinearLayout android:orientation="vertical"
+                    android:layout_width="0.0dip" android:layout_height="wrap_content"
+                    android:layout_weight="1.0" android:paddingEnd="12.0dip">
+
+                    <TextView android:textSize="20.0sp" android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:id="@id/tvAboutAuthor" android:layout_width="fill_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView style="@style/Text.KeySkin.Caption" android:layout_marginTop="2.0dip"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:text="@string/str_0005" />
+
+                    <TextView android:id="@id/tvRewardHint" android:textSize="13.0sp"
+                        android:textColor="@color/ink_secondary"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6.0dip" android:lineSpacingExtra="2.0dip"
+                        android:text="@string/str_0006" />
+
+                    <!-- 外部链接：小号线框胶囊，跟在文字列后面，从左往右排，代码里往这里继续加。
+                         其他语言下「扫码可以支持作者」那行是隐藏的，胶囊就直接贴在副标题下面。 -->
+                    <LinearLayout android:id="@id/llAuthorLinks"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_width="fill_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8.0dip" />
+                </LinearLayout>
+
+                <FrameLayout android:id="@id/flAuthorArt"
+                    android:layout_width="@dimen/about_side_art" android:layout_height="@dimen/about_side_art"
+                    android:foreground="@drawable/bg_reward_ring">
+
+                    <!-- 图片占满框内并裁成圆角，描边由上层前景画，互不干扰。
+                         简中显示赞赏码，其他语言换成作者头像（代码里换图）。 -->
+                    <ImageView android:id="@id/ivRewardCode"
+                        android:layout_width="match_parent" android:layout_height="match_parent"
+                        android:src="@drawable/reward_code_thumb" android:scaleType="centerCrop"
+                        android:contentDescription="@string/str_0007" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 更新日志：大标题 + 日期版本一行 + App 内分割线 + 正文 -->
+        <LinearLayout style="@style/Widget.KeySkin.Card"
+            android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+            android:paddingTop="14.0dip" android:paddingBottom="16.0dip">
+
+            <TextView android:textSize="20.0sp" android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:text="@string/str_0008" />
+
+            <!-- 日期 时间 版本：颜色跟「扫码可以支持作者」那行一致 -->
+            <TextView android:id="@id/tvChangelogMeta" android:textSize="13.0sp"
+                android:textColor="@color/ink_secondary"
+                android:layout_width="fill_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4.0dip" android:lineSpacingExtra="2.0dip" />
+
+            <View android:background="@color/hairline"
+                android:layout_width="fill_parent" android:layout_height="1.0dip"
+                android:layout_marginTop="10.0dip" />
+
+            <TextView android:textSize="13.5sp" android:textColor="@color/text_primary"
+                android:id="@id/tvAboutChangelog" android:layout_width="fill_parent"
+                android:layout_height="wrap_content" android:lineSpacingExtra="5.0dip"
+                android:layout_marginTop="10.0dip" android:textIsSelectable="true" />
+        </LinearLayout>
+
+        <Button android:id="@id/btnProUnlock" style="@style/Widget.KeySkin.Button.Soft"
+            android:layout_width="fill_parent" android:layout_height="@dimen/inline_btn_height"
+            android:layout_marginTop="22.0dip" android:text="@string/str_0009" />
+    </LinearLayout>
+</com.keyskin.app.ui.DragScrollView>

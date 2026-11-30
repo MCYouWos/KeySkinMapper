@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 云与天：夜空 -->
+    <color name="paper">#ff08131f</color>
+    <color name="paper_alt">#ff0e1d2c</color>
+    <!-- 夜间用纯黑：跟深蓝的页面底/卡片拉开区分（纯白那套在亮色下用） -->
+    <color name="popup_bg">#ff000000</color>
+    <color name="ink">#ffe6f1fa</color>
+    <color name="ink_secondary">#ffb6c8d8</color>
+    <color name="ink_hint">#ff7d90a2</color>
+    <color name="hairline">#33e6f1fa</color>
+    <color name="hairline_strong">#ffe6f1fa</color>
+    <color name="seal_border">#ff7f2a21</color>
+    <color name="seal">#ffe38074</color>
+
+    <color name="primary">#ff4a8fcb</color>
+    <color name="primary_border">#ff326d9f</color>
+    <color name="primary_dark">#ff3776ad</color>
+    <color name="primary_soft">#ff14293b</color>
+    <color name="on_primary">#ff04101a</color>
+    <color name="primary_container">#ff11293d</color>
+    <color name="on_primary_container">#ffe6f1fa</color>
+    <color name="secondary_container">#ff1a2c3d</color>
+    <color name="on_secondary_container">#ffe6f1fa</color>
+
+    <color name="danger">#ffe38074</color>
+    <color name="success">#ff4a9d5f</color>
+    <!-- 输入框描边：浅色模式那支偏亮，深色卡片上要压暗一档 -->
+    <color name="field_border">#ff3f5972</color>
+    <!-- 次要说明文字：介于 ink_secondary 和 ink_hint 之间 -->
+    <color name="ink_soft">#ff93a9bd</color>
+    <!-- Toast 气泡：深色模式是夜空蓝底 -->
+    <color name="toast_bg">#f20e1d2c</color>
+    <color name="toast_text">#ffe6f1fa</color>
+    <color name="toast_stroke">#ff3f5972</color>
+    <color name="error_container">#ff2a1a18</color>
+
+    <color name="surface">#ff0b1826</color>
+    <color name="window_bg">#ff08131f</color>
+    <color name="surface_container_lowest">#ff050e17</color>
+    <color name="surface_container_low">#ff0b1826</color>
+    <color name="surface_container">#ff11293d</color>
+    <color name="surface_container_high">#ff1a2c3d</color>
+    <color name="surface_container_highest">#ff223547</color>
+    <color name="card_bg">#000b1826</color>
+    <color name="card_stroke">#33e6f1fa</color>
+
+    <color name="text_primary">#ffe6f1fa</color>
+    <color name="text_secondary">#ffb6c8d8</color>
+    <color name="text_hint">#ff7d90a2</color>
+    <color name="icon_tint">#ffe6f1fa</color>
+    <color name="outline">#ffe6f1fa</color>
+    <color name="outline_variant">#ff3f5972</color>
+    <color name="divider">#33e6f1fa</color>
+    <color name="chip_bg">#ff1a2c3d</color>
+
+    <color name="hero_start">#ff11293d</color>
+    <color name="hero_end">#ff11293d</color>
+    <color name="hero_pill">#00e6f1fa</color>
+    <color name="hero_pill_stroke">#33e6f1fa</color>
+    <color name="hero_text">#ffe6f1fa</color>
+    <color name="hero_text_dim">#ffb6c8d8</color>
+
+    <color name="ripple">#33e6f1fa</color>
+    <color name="ripple_light">#33e6f1fa</color>
+    <color name="input_bg">#000b1826</color>
+    <color name="checkbox_stroke">#ffe6f1fa</color>
+    <color name="btn_secondary_text">#ffe6f1fa</color>
+    <color name="thumb_bg">#000b1826</color>
+    <color name="scrim">#99000000</color>
+    <color name="status_bar">#ff08131f</color>
+    <!-- 红块上的文字：深色模式黑字（深色下红块偏亮，白字对比不够） -->
+    <color name="on_seal">#ff10161c</color>
+    <color name="switch_track_off">#FF1E3247</color>
+    <color name="switch_thumb">#FFE6F1FA</color>
+    <color name="switch_thumb_off">#FFC3CDDA</color>
+    <color name="switch_icon_off">#FF2A323D</color>
+    <!-- 深色模式开态对勾改黑色 -->
+    <color name="switch_icon_on">#FF000000</color>
+    <color name="tab_pill">#FF1B3348</color>
+    <color name="slider_track">#FF25394D</color>
+    <color name="press_round">#33ffffff</color>
+    <color name="accent_sky">#FF4A8FCB</color>
+    <color name="accent_teal">#FF3FBFB7</color>
+    <color name="accent_violet">#FFA78BE8</color>
+    <color name="accent_forest">#FF6FBF73</color>
+    <color name="accent_amber">#FFE0A050</color>
+    <color name="accent_rose">#FFE58BA8</color>
+    <color name="accent_graphite">#FF9EAFBE</color>
+    <color name="accent_coral">#FFF09077</color>
+</resources>

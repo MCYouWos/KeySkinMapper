@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「使用这一组」：四宫格，四个闭合的圆角方块。
+     整体比 24 的方框内缩两格，缩到跟旁边的编辑 / 垃圾桶图标同一视觉重量 -->
+<vector android:tint="@color/ink" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="20dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="@color/ink" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M5.2,3.0 h2.6 a2.2,2.2 0 0 1 2.2,2.2 v2.6 a2.2,2.2 0 0 1 -2.2,2.2 h-2.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-2.6 a2.2,2.2 0 0 1 2.2,-2.2 Z M16.2,3.0 h2.6 a2.2,2.2 0 0 1 2.2,2.2 v2.6 a2.2,2.2 0 0 1 -2.2,2.2 h-2.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-2.6 a2.2,2.2 0 0 1 2.2,-2.2 Z M5.2,14.0 h2.6 a2.2,2.2 0 0 1 2.2,2.2 v2.6 a2.2,2.2 0 0 1 -2.2,2.2 h-2.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-2.6 a2.2,2.2 0 0 1 2.2,-2.2 Z M16.2,14.0 h2.6 a2.2,2.2 0 0 1 2.2,2.2 v2.6 a2.2,2.2 0 0 1 -2.2,2.2 h-2.6 a2.2,2.2 0 0 1 -2.2,-2.2 v-2.6 a2.2,2.2 0 0 1 2.2,-2.2 Z" />
+</vector>

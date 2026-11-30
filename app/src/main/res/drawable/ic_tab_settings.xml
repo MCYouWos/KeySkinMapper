@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp" android:height="22dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- 三条横线 + 三个竖向滑块把手：纯直线，不用圆弧参数，避免运行时解析失败 -->
+    <path android:strokeWidth="2" android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:pathData="M4,7 H20" />
+    <path android:strokeWidth="2" android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:pathData="M4,12 H20" />
+    <path android:strokeWidth="2" android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:pathData="M4,17 H20" />
+    <path android:strokeWidth="2.4" android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:pathData="M9,4.8 V9.2" />
+    <path android:strokeWidth="2.4" android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:pathData="M15,9.8 V14.2" />
+    <path android:strokeWidth="2.4" android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:pathData="M11,14.8 V19.2" />
+</vector>

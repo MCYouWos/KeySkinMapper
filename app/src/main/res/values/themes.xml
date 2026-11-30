@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.KeySkin.Dialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorTertiary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:editTextStyle">@style/Widget.KeySkin.EditText</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+    </style>
+
+    <style name="Theme.KeySkin" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg</item>
+        <!-- 刘海屏：允许内容画进挖孔区，再由代码按安全区把内容避开 -->
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/primary_dark</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:colorControlNormal">@color/text_hint</item>
+        <item name="android:statusBarColor">@color/window_bg</item>
+        <item name="android:navigationBarColor">@color/window_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorTertiary">@color/text_hint</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:buttonStyle">@style/Widget.KeySkin.Button</item>
+        <item name="android:checkboxStyle">@style/Widget.KeySkin.CheckBox</item>
+        <item name="android:editTextStyle">@style/Widget.KeySkin.EditText</item>
+        <item name="android:seekBarStyle">@style/Widget.KeySkin.SeekBar</item>
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog</item>
+    </style>
+
+    <style name="Widget.KeySkin.Button" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/bg_btn_text</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">14.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:minHeight">36.0dip</item>
+        <item name="android:minWidth">0.0dip</item>
+        <item name="android:paddingStart">10.0dip</item>
+        <item name="android:paddingEnd">10.0dip</item>
+        <item name="android:insetTop">0.0dip</item>
+        <item name="android:insetBottom">0.0dip</item>
+        <!-- 所有按钮按下缩一点的触感反馈 -->
+        <item name="android:stateListAnimator">@animator/btn_press_scale</item>
+    </style>
+
+    <style name="Widget.KeySkin.Button.Primary" parent="@style/Widget.KeySkin.Button">
+        <item name="android:background">@drawable/bg_pill_ink</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:paddingStart">18.0dip</item>
+        <item name="android:paddingEnd">18.0dip</item>
+        <item name="android:minHeight">40.0dip</item>
+    </style>
+
+    <!-- 实心底 + 描边：侧边栏那几颗主操作按钮用这个，色块里还能看见边框 -->
+    <style name="Widget.KeySkin.Button.PrimaryBorder" parent="@style/Widget.KeySkin.Button">
+        <item name="android:background">@drawable/bg_pill_ink_border</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:paddingStart">18.0dip</item>
+        <item name="android:paddingEnd">18.0dip</item>
+        <item name="android:minHeight">40.0dip</item>
+    </style>
+
+    <!-- 和 Primary 完全同尺寸、只把底色换成透明描边：并排放时宽度/高度/圆角一致 -->
+    <style name="Widget.KeySkin.Button.PrimaryOutline" parent="@style/Widget.KeySkin.Button">
+        <item name="android:background">@drawable/bg_btn_outline</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:paddingStart">18.0dip</item>
+        <item name="android:paddingEnd">18.0dip</item>
+        <item name="android:minHeight">40.0dip</item>
+        <item name="android:insetLeft">0.0dip</item>
+        <item name="android:insetRight">0.0dip</item>
+    </style>
+
+    <style name="Widget.KeySkin.Button.Soft" parent="@style/Widget.KeySkin.Button">
+        <item name="android:background">@drawable/bg_btn_outline</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Widget.KeySkin.Button.Danger" parent="@style/Widget.KeySkin.Button">
+        <item name="android:background">@drawable/bg_btn_text</item>
+        <item name="android:textColor">@color/seal</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 危险操作实心版：红底 + 白字，纯色不带描边 -->
+    <style name="Widget.KeySkin.Button.DangerFill" parent="@style/Widget.KeySkin.Button">
+        <item name="android:background">@drawable/bg_pill_seal</item>
+        <item name="android:textColor">@color/on_seal</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.KeySkin.Button.Ghost" parent="@style/Widget.KeySkin.Button">
+        <item name="android:background">@drawable/bg_btn_text</item>
+        <item name="android:textColor">@color/ink_secondary</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="Widget.KeySkin.Button.Small" parent="@style/Widget.KeySkin.Button">
+        <item name="android:textSize">13.0sp</item>
+        <item name="android:minHeight">34.0dip</item>
+        <item name="android:paddingStart">6.0dip</item>
+        <item name="android:paddingEnd">6.0dip</item>
+    </style>
+
+    <style name="Widget.KeySkin.CheckBox" parent="@android:style/Widget.Material.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/cb_check_label</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">13.0sp</item>
+        <item name="android:drawablePadding">0.0dip</item>
+        <item name="android:lineSpacingExtra">4.0dip</item>
+        <item name="android:minHeight">32.0dip</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="Widget.KeySkin.CheckBox.Label" parent="@style/Widget.KeySkin.CheckBox">
+        <item name="android:drawablePadding">0.0dip</item>
+    </style>
+
+    <style name="Widget.KeySkin.CheckBox.Box" parent="@style/Widget.KeySkin.CheckBox">
+        <item name="android:button">@drawable/cb_check</item>
+    </style>
+
+    <style name="Widget.KeySkin.RadioButton" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/cb_check</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">13.5sp</item>
+        <item name="android:drawablePadding">10.0dip</item>
+    </style>
+
+    <style name="Widget.KeySkin.EditText" parent="@android:style/Widget.Material.EditText">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">14.0dip</item>
+        <item name="android:paddingEnd">14.0dip</item>
+        <item name="android:paddingTop">12.0dip</item>
+        <item name="android:paddingBottom">12.0dip</item>
+        <item name="android:textSize">14.0sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:minHeight">44.0dip</item>
+    </style>
+
+    <!-- M3 Expressive 滑条由 ui/M3Slider 自绘，样式只保留基础属性 -->
+    <style name="Widget.KeySkin.SeekBar" parent="@android:style/Widget.Material.SeekBar">
+        <item name="android:splitTrack">false</item>
+        <item name="android:paddingStart">12.0dip</item>
+        <item name="android:paddingEnd">12.0dip</item>
+    </style>
+
+    <style name="Text.KeySkin.Section" parent="">
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0.2</item>
+        <item name="android:paddingBottom">8.0dip</item>
+    </style>
+
+    <style name="Text.KeySkin.Caption" parent="">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/text_hint</item>
+        <item name="android:lineSpacingExtra">2.0dip</item>
+    </style>
+
+    <style name="Widget.Compat.NotificationActionContainer" parent="">
+        <item name="android:background">@drawable/notification_action_background</item>
+    </style>
+    <style name="Widget.Compat.NotificationActionText" parent="">
+        <item name="android:textAppearance">?android:textAppearanceButton</item>
+        <item name="android:textSize">@dimen/notification_action_text_size</item>
+        <item name="android:textColor">@color/androidx_core_secondary_text_default_material_light</item>
+    </style>
+
+    <!-- 设置页的“标签 + 右侧开关”一行 -->
+    <!-- 分组小标题：小号灰字 + 宽字距，卡片上方 -->
+    <style name="Text.KeySkin.GroupHeader" parent="">
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11.0sp</item>
+        <item name="android:textColor">@color/ink_hint</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:layout_marginStart">4.0dip</item>
+        <item name="android:layout_marginTop">20.0dip</item>
+        <item name="android:layout_marginBottom">8.0dip</item>
+    </style>
+
+    <!-- 一块圆角分组卡片 -->
+    <style name="Widget.KeySkin.Card" parent="">
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_marginTop">12.0dip</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_setting_card</item>
+        <item name="android:paddingStart">12.0dip</item>
+        <item name="android:paddingEnd">12.0dip</item>
+        <item name="android:paddingTop">8.0dip</item>
+        <item name="android:paddingBottom">8.0dip</item>
+    </style>
+
+    <style name="Widget.KeySkin.CardDivider" parent="">
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_height">1.0dip</item>
+        <item name="android:background">@color/hairline</item>
+        <item name="android:layout_marginStart">6.0dip</item>
+        <item name="android:layout_marginEnd">6.0dip</item>
+    </style>
+
+    <style name="Widget.KeySkin.SettingRow" parent="">
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingTop">8.0dip</item>
+        <item name="android:paddingBottom">8.0dip</item>
+    </style>
+
+    <!-- 设置项主标题 + 下方灰色括注 -->
+    <style name="Widget.KeySkin.SettingTitle" parent="">
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">15.0sp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Widget.KeySkin.SettingNote" parent="">
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/ink_hint</item>
+        <item name="android:layout_marginTop">2.0dip</item>
+        <item name="android:lineSpacingExtra">2.0dip</item>
+    </style>
+
+    <style name="Widget.KeySkin.SettingLabel" parent="">
+        <item name="android:layout_width">0.0dip</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1.0</item>
+        <item name="android:textSize">15.0sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:lineSpacingExtra">2.0dip</item>
+        <item name="android:paddingEnd">14.0dip</item>
+    </style>
+
+    <!-- 「⋮」浮层菜单：从右下角展开/收起的原生风格动画 -->
+    <style name="PopupMenuAnim" parent="">
+        <item name="android:windowEnterAnimation">@anim/menu_grow_in</item>
+        <item name="android:windowExitAnimation">@anim/menu_shrink_out</item>
+    </style>
+
+    <!-- 自绘下拉菜单：沿用系统 Spinner 下拉的淡入 + 轻微放大 -->
+    <style name="DropDownAnim" parent="">
+        <item name="android:windowEnterAnimation">@anim/dropdown_in</item>
+        <item name="android:windowExitAnimation">@anim/dropdown_out</item>
+    </style>
+
+    <!-- 8 套配色的弹窗主题 / Activity 叠加主题：只把系统控件的强调色换成当前配色 -->
+    <style name="Theme.KeySkin.Dialog.Sky" parent="@style/Theme.KeySkin.Dialog">
+        <!-- 自引用：AlertDialog 会从当前主题取 alertDialogTheme，
+             这里不指回自己就会被解析成系统默认弹窗（方形、无圆角） -->
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog.Sky</item>
+        <item name="android:colorAccent">@color/accent_sky</item>
+        <item name="android:colorControlActivated">@color/accent_sky</item>
+    </style>
+    <style name="Theme.KeySkin.Overlay.Sky" parent="">
+        <item name="android:colorAccent">@color/accent_sky</item>
+        <item name="android:colorControlActivated">@color/accent_sky</item>
+    </style>
+    <style name="Theme.KeySkin.Dialog.Teal" parent="@style/Theme.KeySkin.Dialog">
+        <!-- 自引用：AlertDialog 会从当前主题取 alertDialogTheme，
+             这里不指回自己就会被解析成系统默认弹窗（方形、无圆角） -->
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog.Teal</item>
+        <item name="android:colorAccent">@color/accent_teal</item>
+        <item name="android:colorControlActivated">@color/accent_teal</item>
+    </style>
+    <style name="Theme.KeySkin.Overlay.Teal" parent="">
+        <item name="android:colorAccent">@color/accent_teal</item>
+        <item name="android:colorControlActivated">@color/accent_teal</item>
+    </style>
+    <style name="Theme.KeySkin.Dialog.Violet" parent="@style/Theme.KeySkin.Dialog">
+        <!-- 自引用：AlertDialog 会从当前主题取 alertDialogTheme，
+             这里不指回自己就会被解析成系统默认弹窗（方形、无圆角） -->
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog.Violet</item>
+        <item name="android:colorAccent">@color/accent_violet</item>
+        <item name="android:colorControlActivated">@color/accent_violet</item>
+    </style>
+    <style name="Theme.KeySkin.Overlay.Violet" parent="">
+        <item name="android:colorAccent">@color/accent_violet</item>
+        <item name="android:colorControlActivated">@color/accent_violet</item>
+    </style>
+    <style name="Theme.KeySkin.Dialog.Forest" parent="@style/Theme.KeySkin.Dialog">
+        <!-- 自引用：AlertDialog 会从当前主题取 alertDialogTheme，
+             这里不指回自己就会被解析成系统默认弹窗（方形、无圆角） -->
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog.Forest</item>
+        <item name="android:colorAccent">@color/accent_forest</item>
+        <item name="android:colorControlActivated">@color/accent_forest</item>
+    </style>
+    <style name="Theme.KeySkin.Overlay.Forest" parent="">
+        <item name="android:colorAccent">@color/accent_forest</item>
+        <item name="android:colorControlActivated">@color/accent_forest</item>
+    </style>
+    <style name="Theme.KeySkin.Dialog.Amber" parent="@style/Theme.KeySkin.Dialog">
+        <!-- 自引用：AlertDialog 会从当前主题取 alertDialogTheme，
+             这里不指回自己就会被解析成系统默认弹窗（方形、无圆角） -->
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog.Amber</item>
+        <item name="android:colorAccent">@color/accent_amber</item>
+        <item name="android:colorControlActivated">@color/accent_amber</item>
+    </style>
+    <style name="Theme.KeySkin.Overlay.Amber" parent="">
+        <item name="android:colorAccent">@color/accent_amber</item>
+        <item name="android:colorControlActivated">@color/accent_amber</item>
+    </style>
+    <style name="Theme.KeySkin.Dialog.Rose" parent="@style/Theme.KeySkin.Dialog">
+        <!-- 自引用：AlertDialog 会从当前主题取 alertDialogTheme，
+             这里不指回自己就会被解析成系统默认弹窗（方形、无圆角） -->
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog.Rose</item>
+        <item name="android:colorAccent">@color/accent_rose</item>
+        <item name="android:colorControlActivated">@color/accent_rose</item>
+    </style>
+    <style name="Theme.KeySkin.Overlay.Rose" parent="">
+        <item name="android:colorAccent">@color/accent_rose</item>
+        <item name="android:colorControlActivated">@color/accent_rose</item>
+    </style>
+    <style name="Theme.KeySkin.Dialog.Graphite" parent="@style/Theme.KeySkin.Dialog">
+        <!-- 自引用：AlertDialog 会从当前主题取 alertDialogTheme，
+             这里不指回自己就会被解析成系统默认弹窗（方形、无圆角） -->
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog.Graphite</item>
+        <item name="android:colorAccent">@color/accent_graphite</item>
+        <item name="android:colorControlActivated">@color/accent_graphite</item>
+    </style>
+    <style name="Theme.KeySkin.Overlay.Graphite" parent="">
+        <item name="android:colorAccent">@color/accent_graphite</item>
+        <item name="android:colorControlActivated">@color/accent_graphite</item>
+    </style>
+    <style name="Theme.KeySkin.Dialog.Coral" parent="@style/Theme.KeySkin.Dialog">
+        <!-- 自引用：AlertDialog 会从当前主题取 alertDialogTheme，
+             这里不指回自己就会被解析成系统默认弹窗（方形、无圆角） -->
+        <item name="android:alertDialogTheme">@style/Theme.KeySkin.Dialog.Coral</item>
+        <item name="android:colorAccent">@color/accent_coral</item>
+        <item name="android:colorControlActivated">@color/accent_coral</item>
+    </style>
+    <style name="Theme.KeySkin.Overlay.Coral" parent="">
+        <item name="android:colorAccent">@color/accent_coral</item>
+        <item name="android:colorControlActivated">@color/accent_coral</item>
+    </style>
+
+</resources>

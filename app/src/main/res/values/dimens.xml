@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="compat_button_inset_horizontal_material">4.0dip</dimen>
+    <dimen name="compat_button_inset_vertical_material">6.0dip</dimen>
+    <dimen name="compat_button_padding_horizontal_material">8.0dip</dimen>
+    <dimen name="compat_button_padding_vertical_material">4.0dip</dimen>
+    <dimen name="compat_control_corner_material">2.0dip</dimen>
+    <dimen name="compat_notification_large_icon_max_height">320.0dip</dimen>
+    <dimen name="compat_notification_large_icon_max_width">320.0dip</dimen>
+    <dimen name="fastscroll_default_thickness">8.0dip</dimen>
+    <dimen name="fastscroll_margin">0.0dip</dimen>
+    <dimen name="fastscroll_minimum_range">50.0dip</dimen>
+    <dimen name="item_touch_helper_max_drag_scroll_per_frame">20.0dip</dimen>
+    <dimen name="item_touch_helper_swipe_escape_max_velocity">800.0dip</dimen>
+    <dimen name="item_touch_helper_swipe_escape_velocity">120.0dip</dimen>
+    <dimen name="notification_action_icon_size">32.0dip</dimen>
+    <dimen name="notification_action_text_size">13.0sp</dimen>
+    <dimen name="notification_big_circle_margin">12.0dip</dimen>
+    <dimen name="notification_content_margin_start">0.0dip</dimen>
+    <dimen name="notification_large_icon_height">64.0dip</dimen>
+    <dimen name="notification_large_icon_width">64.0dip</dimen>
+    <dimen name="notification_main_column_padding_top">0.0dip</dimen>
+    <dimen name="notification_media_narrow_margin">12.0dip</dimen>
+    <dimen name="notification_right_icon_size">16.0dip</dimen>
+    <dimen name="notification_right_side_padding_top">4.0dip</dimen>
+    <dimen name="notification_small_icon_background_padding">3.0dip</dimen>
+    <dimen name="notification_small_icon_size_as_large">24.0dip</dimen>
+    <dimen name="notification_subtext_size">13.0sp</dimen>
+    <dimen name="notification_top_pad">10.0dip</dimen>
+    <dimen name="notification_top_pad_large_text">5.0dip</dimen>
+    <dimen name="key_header_text">11.0sp</dimen>
+    <dimen name="home_service_btn_text">15.0sp</dimen>
+    <dimen name="pill_btn_text">14.5sp</dimen>
+    <dimen name="action_btn_text">13.0sp</dimen>
+    <dimen name="home_bottom_btn_text">15.5sp</dimen>
+    <dimen name="cancel_btn_text">15.5sp</dimen>
+    <dimen name="delete_btn_text">15.5sp</dimen>
+    <!-- 主页底部「编辑 / 新建按键」那一排：横屏时通过 values-land 覆盖成更扁的高度 -->
+    <dimen name="home_action_btn_height">42.0dip</dimen>
+    <dimen name="home_action_bar_margin">12.0dip</dimen>
+    <!-- 二级页（编辑按键 / 编辑动作 / 振动时长）底部那排按钮：横屏同样压扁 -->
+    <dimen name="onb_gap_top">14.0dip</dimen>
+    <dimen name="onb_gap_between">10.0dip</dimen>
+    <!-- 其余零散按钮：横屏统一压到与「启动服务」一致的 36dp -->
+    <dimen name="pill_action_btn_height">40.0dip</dimen>
+    <dimen name="settings_row_btn_height">38.0dip</dimen>
+    <dimen name="inline_btn_height">42.0dip</dimen>
+    <!-- 关于页卡片右侧那块方图（云键图标 / 赞赏码预览）：两处共用同一个尺寸，改一处两边一起变 -->
+    <dimen name="about_side_art">112.0dip</dimen>
+</resources>

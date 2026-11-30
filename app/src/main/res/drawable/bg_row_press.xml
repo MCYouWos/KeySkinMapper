@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 行级按下反馈：跟随卡片圆角的水波纹，和系统控件一样的扩散动画，
+     不再用「按下直接换一块底色」那种硬切 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/press_round">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="#ffffffff" />
+            <corners android:radius="14.0dip" />
+        </shape>
+    </item>
+</ripple>

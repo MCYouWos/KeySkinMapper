@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 行尾「可进入」箭头：顶栏返回箭头（ic_arrow_back）的水平镜像，同一套线宽与圆头 -->
+<vector android:tint="@color/ink_hint" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="@color/ink_hint" android:strokeWidth="2.0"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M4,12 L19.5,12 M13,5.5 L19.5,12 L13,18.5" />
+</vector>

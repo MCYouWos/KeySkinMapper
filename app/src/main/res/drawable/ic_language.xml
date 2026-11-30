@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 线框地球：外圈 + 一条经线 + 两条纬线弧 + 十字轴，全部用 ink 描边（夜/日两套颜色自动跟随） -->
+<vector android:tint="@color/ink" xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dip" android:height="24dip" android:viewportWidth="512" android:viewportHeight="512">
+    <!-- 外圈 -->
+    <path android:strokeColor="@color/ink" android:strokeWidth="32" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M256 48C141.13 48 48 141.13 48 256s93.13 208 208 208 208-93.13 208-208S370.87 48 256 48Z" />
+    <!-- 一条经线（竖着的椭圆） -->
+    <path android:strokeColor="@color/ink" android:strokeWidth="32" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M256 48c-58.07 0-112.67 93.13-112.67 208S197.93 464 256 464s112.67-93.13 112.67-208S314.07 48 256 48Z" />
+    <!-- 上下两条纬线弧 -->
+    <path android:strokeColor="@color/ink" android:strokeWidth="32" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M117.33 117.33c38.24 27.15 86.38 43.34 138.67 43.34s100.43-16.19 138.67-43.34M394.67 394.67c-38.24-27.15-86.38-43.34-138.67-43.34s-100.43 16.19-138.67 43.34" />
+    <!-- 十字轴 -->
+    <path android:strokeColor="@color/ink" android:strokeWidth="32" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M256 48v416M464 256H48" />
+</vector>

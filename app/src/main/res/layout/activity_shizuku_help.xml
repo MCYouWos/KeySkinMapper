@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/window_bg"
+    android:layout_width="fill_parent" android:layout_height="fill_parent"
+    android:paddingTop="6.0dip" android:paddingBottom="@dimen/home_action_bar_margin"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView android:id="@+id/tvPageTitle" android:textSize="30.0sp" android:textStyle="bold"
+        android:textColor="@color/text_primary" android:letterSpacing="0.02"
+        android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:text="@string/str_0123" />
+
+    <TextView style="@style/Text.KeySkin.Caption" android:layout_marginTop="4.0dip"
+        android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:text="@string/str_0124" />
+
+    <com.keyskin.app.ui.DragScrollView android:layout_width="fill_parent" android:layout_height="0.0dip"
+        android:layout_marginTop="10.0dip" android:layout_weight="1.0"
+        android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+       >
+
+        <LinearLayout android:orientation="vertical" android:id="@+id/llShizukuHelpBody"
+            android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </com.keyskin.app.ui.DragScrollView>
+
+    <!-- 底栏上方的分割线：跟主页底部按钮区域那条一致，通栏 -->
+    <View android:background="@color/hairline"
+        android:layout_width="fill_parent" android:layout_height="1.0dip"
+        android:layout_marginTop="12.0dip" />
+
+    <!-- 底栏两按钮：左「复制URL」线框、右「下载Shizuku」填色，等宽
+         高度只靠 layout_height 定（和权限页那排授权按钮一个写法），不再叠 minHeight，
+         底下再留 4dp，按钮不贴着屏幕底边。
+         baselineAligned 必须关掉：横向 LinearLayout 默认按文字基线对齐两个按钮，
+         外文下右边文案长、FitText 把它的字号缩小了，基线位置跟着变，右边那颗就会
+         被顶得比左边低一截，底部还会超出这一行被裁掉。 -->
+    <LinearLayout android:orientation="horizontal"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:baselineAligned="false" android:clipChildren="false" android:clipToPadding="false"
+        android:layout_marginTop="12.0dip" android:layout_marginBottom="4.0dip"
+        android:layout_marginStart="20.0dip" android:layout_marginEnd="20.0dip">
+
+        <!-- 单行不折行；放不下由 FitText 按实际宽度把字号往下缩（不切成省略号） -->
+        <Button android:id="@+id/btnCopyShizukuUrl" style="@style/Widget.KeySkin.Button.PrimaryOutline"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0"
+            android:textSize="15.5sp" android:maxLines="1"
+            android:insetLeft="0.0dip" android:insetRight="0.0dip"
+            android:layout_marginEnd="12.0dip" android:text="@string/str_0161" />
+
+        <Button android:id="@+id/btnDownloadShizuku" style="@style/Widget.KeySkin.Button.Primary"
+            android:layout_width="0.0dip" android:layout_height="@dimen/home_action_btn_height"
+            android:layout_weight="1.0"
+            android:textSize="15.5sp" android:maxLines="1"
+            android:insetLeft="0.0dip" android:insetRight="0.0dip"
+            android:text="@string/str_0162" />
+    </LinearLayout>
+</LinearLayout>
