@@ -458,7 +458,13 @@ class AboutActivity : Activity() {
         const val SALT = "ks#2026!v2-digest"
         const val PRO_DIGEST = "2286d391a645a8ef645dae04a02072f2b6faf742f35803c413b418e87bf1fc41"
 
-        const val FALLBACK_LOG_STD = """2026-11-30  15:17   版本 4.5.0（versionCode 763）
+        const val FALLBACK_LOG_STD = """2026-11-30  15:34   版本 1.0（versionCode 1）
+════════════════════════════════
+· 正式发行通道从 1.0 重新起算 —— 4.x 都是内部调试号，对外首个正式版统一叫 1.0（versionCode 1）；包名 com.keyskin.app 不带 .debug，可与调试版同机并存。
+· 签名：改用项目自己的发布密钥（CN=YouWos / OU=KeySkin），不再是 debug 签名，可直接安装，后续正式版能覆盖升级。
+· 内容与 4.5.0 一致：关于页 Bilibili 旁边新增 GitHub 入口，检查更新指向 GitHub Releases，四语说明书与 changelog 同步。
+
+2026-11-30  15:17   版本 4.5.0（versionCode 763）
 ════════════════════════════════
 · 加：关于页作者卡片里，Bilibili 旁边新增 GitHub 入口 —— 点开在 App 内网页页打开源码仓库，底栏只留「复制URL」，不跳外部浏览器。
 · 改：「检查更新」的发布页从蓝奏云 / Google Drive 全部换成 GitHub Releases —— 简中/繁中/英/日四种语言共用同一个地址，不再需要提取码，底栏那颗「复制提取码」自动收起。
@@ -560,7 +566,13 @@ class AboutActivity : Activity() {
 · 更新日志按当前版本显示对应记录。
 """
 
-        const val FALLBACK_LOG = """2026-11-30  15:17   版本 4.5.0（versionCode 763）
+        const val FALLBACK_LOG = """2026-11-30  15:34   版本 1.0（versionCode 1）
+════════════════════════════════
+· 正式发行通道从 1.0 重新起算 —— 4.x 都是内部调试号，对外首个正式版统一叫 1.0（versionCode 1）；包名 com.keyskin.app 不带 .debug，可与调试版同机并存。
+· 签名：改用项目自己的发布密钥（CN=YouWos / OU=KeySkin），不再是 debug 签名，可直接安装，后续正式版能覆盖升级。
+· 内容与 4.5.0 一致：关于页 Bilibili 旁边新增 GitHub 入口，检查更新指向 GitHub Releases，四语说明书与 changelog 同步。
+
+2026-11-30  15:17   版本 4.5.0（versionCode 763）
 ════════════════════════════════
 · 加：关于页作者卡片里，Bilibili 旁边新增 GitHub 入口 —— 点开在 App 内网页页打开源码仓库，底栏只留「复制URL」，不跳外部浏览器。
 · 改：「检查更新」的发布页从蓝奏云 / Google Drive 全部换成 GitHub Releases —— 简中/繁中/英/日四种语言共用同一个地址，不再需要提取码，底栏那颗「复制提取码」自动收起。

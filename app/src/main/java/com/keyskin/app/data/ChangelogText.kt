@@ -10,6 +10,32 @@ package com.keyskin.app.data
 object ChangelogText {
 
     private val blocks: Map<String, Map<String, String>> = mapOf(
+        "1.0" to mapOf(
+            "zh" to """
+                · 正式发行通道从 1.0 重新起算 —— 4.x 都是内部调试号，对外首个正式版统一叫 1.0（versionCode 1）；包名 com.keyskin.app 不带 .debug，可与调试版同机并存。
+                · 签名：改用项目自己的发布密钥（CN=YouWos / OU=KeySkin），不再是 debug 签名，可直接安装，后续正式版能覆盖升级。
+                · 内容与 4.5.0 一致：关于页 Bilibili 旁边新增 GitHub 入口，检查更新指向 GitHub Releases，四语说明书与 changelog 同步。
+            """.trimIndent(),
+
+            "en" to """
+                · The public release channel restarts at 1.0 — the 4.x numbers were internal debug builds, so the first official release is 1.0 (versionCode 1). The package id is com.keyskin.app with no .debug suffix, so it can sit side by side with the debug build.
+                · Signing: built with the project's own release key (CN=YouWos / OU=KeySkin) instead of the debug key — it installs directly and later releases can upgrade over it.
+                · Content matches 4.5.0: a GitHub entry next to Bilibili on the About page, Check for updates now pointing at GitHub Releases, manuals and changelogs kept in sync.
+            """.trimIndent(),
+
+            "zh-rTW" to """
+                · 正式發行通道從 1.0 重新起算 —— 4.x 都是內部調試號，對外首個正式版統一叫 1.0（versionCode 1）；包名 com.keyskin.app 不帶 .debug，可與調試版同機並存。
+                · 簽名：改用專案自己的發佈金鑰（CN=YouWos / OU=KeySkin），不再是 debug 簽名，可直接安裝，後續正式版能覆蓋升級。
+                · 內容與 4.5.0 一致：關於頁 Bilibili 旁邊新增 GitHub 入口，檢查更新指向 GitHub Releases，四語說明書與 changelog 同步。
+            """.trimIndent(),
+
+            "ja" to """
+                · 公開配布チャンネルを 1.0 から再スタート —— 4.x は内部デバッグ用の番号で、最初の正式版は 1.0（versionCode 1）。パッケージ ID は com.keyskin.app（.debug なし）なので、デバッグ版と同じ端末に併存できます。
+                · 署名：デバッグ署名ではなくプロジェクト自身のリリース鍵（CN=YouWos / OU=KeySkin）で署名。そのままインストールでき、今後の正式版で上書き更新できます。
+                · 内容は 4.5.0 と同じ：作者カードの Bilibili の隣に GitHub の入り口、アップデート確認は GitHub Releases を指し、4 言語の説明書と changelog も同期済み。
+            """.trimIndent(),
+        ),
+
         "4.5.0" to mapOf(
             "zh" to """
                 · 加：关于页作者卡片里，Bilibili 旁边新增 GitHub 入口 —— 点开在 App 内网页页打开源码仓库，底栏只留「复制URL」，不跳外部浏览器。
