@@ -12,7 +12,7 @@ object ManualTextEn {
             "It draws a set of keys as translucent icons floating over your game or app; tapping an icon presses a key (for example WASD, Q, E or number keys).\n" +
                 "Good for: emulator games and cloud or remote-streaming games that expect a keyboard, and any case where you just want a few common keys at fixed positions.\n" +
                 "Position, size, opacity, icon, pressed effect and vibration are all adjustable; you can drag to reorder, hide or lock keys.\n" +
-                "Version: 4.4.241 (versionCode 762)",
+                "Version: 4.5.0 (versionCode 763)",
             BOTH,
         ),
         Triple(

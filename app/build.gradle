@@ -39,8 +39,8 @@ android {
         applicationId "com.keyskin.app"
         minSdk 24
         targetSdk 33
-        versionCode 762
-        versionName "4.4.241"
+        versionCode 763
+        versionName "4.5.0"
         // 应用显示名：正式版为“云键”，debug 版在 buildTypes 里覆盖为“云键（调试）”
         manifestPlaceholders = [appLabel: "云键"]
     }
